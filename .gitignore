@@ -1,0 +1,17 @@
+# Environments
+.venv/
+__pycache__/
+*.pyc
+
+# Datasets (download separately)
+data/
+
+# Large artifacts: checkpoints and cached embeddings
+*.pt
+*.pth
+*.ckpt
+*.npz
+*.npy
+*.tar
+*.tar.gz
+*.zip

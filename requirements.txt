@@ -1,0 +1,17 @@
+# torch/torchvision from https://download.pytorch.org/whl/cu128 (Blackwell GPUs need CUDA >= 12.8)
+torch>=2.7
+torchvision
+transformers>=4.45
+peft>=0.13
+faiss-cpu>=1.8
+datasets
+pyarrow
+pandas
+scikit-learn
+scipy
+matplotlib
+pillow
+tqdm
+huggingface_hub
+tabulate
+pytest
