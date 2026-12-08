@@ -1,0 +1,4 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 81534.29it/s]
+[swd1_s0] encoded in 19s
+[swd1_s0] t2i5k R@1/5/10 45.32/72.66/82.16 i2t5k R@1 61.18 t2i65k R@10 47.20 rsum 436.4 | gap 0.0278 dmu2 0.0009 dSW 0.0124 W2 0.9782 paired 0.9956 lin 0.645 | geo img 0.501 | ndis@90 531 ratio 1.63 R10@500 44.87 (78s hnsw)

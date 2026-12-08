@@ -1,0 +1,6 @@
+== step 0: learning rate Fri Dec  4 04:38:54 PM EST 2026
+[nce_lr5e-6_s0] ep 10 nce=0.2897 align=0.0000 geo=0.0000 bgap=0.856 | val R@1=46.16 R@10=83.68 gap=0.8545 dSW=0.7693  (21s)
+[nce_lr1e-5_s0] ep 10 nce=0.2446 align=0.0000 geo=0.0000 bgap=0.855 | val R@1=45.62 R@10=83.98 gap=0.8535 dSW=0.7627  (21s)
+[nce_lr2e-5_s0] ep 10 nce=0.2223 align=0.0000 geo=0.0000 bgap=0.878 | val R@1=46.42 R@10=83.78 gap=0.8759 dSW=0.7933 * (21s)
+chosen lr = 1e-05
+cp: cannot stat 'runs_lr/nce_lr1e-05_s0': No such file or directory

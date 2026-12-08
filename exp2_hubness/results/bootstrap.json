@@ -1,0 +1,242 @@
+[
+  {
+    "comparison": "InfoNCE + CSLS  vs  InfoNCE + raw",
+    "R@1": {
+      "diff": 2.2279999999999998,
+      "ci_lo": 1.9106666666666667,
+      "ci_hi": 2.5480333333333327,
+      "p_two_sided": 0.0
+    },
+    "R@10": {
+      "diff": 2.4106666666666667,
+      "ci_lo": 2.037333333333333,
+      "ci_hi": 2.7866999999999993,
+      "p_two_sided": 0.0
+    }
+  },
+  {
+    "comparison": "InfoNCE + Inverted softmax  vs  InfoNCE + raw",
+    "R@1": {
+      "diff": 2.2186666666666666,
+      "ci_lo": 1.8653000000000002,
+      "ci_hi": 2.5773333333333337,
+      "p_two_sided": 0.0
+    },
+    "R@10": {
+      "diff": 2.3800000000000003,
+      "ci_lo": 1.9986666666666666,
+      "ci_hi": 2.765333333333333,
+      "p_two_sided": 0.0
+    }
+  },
+  {
+    "comparison": "InfoNCE + QB-Norm (query-gated)  vs  InfoNCE + raw",
+    "R@1": {
+      "diff": 2.184,
+      "ci_lo": 1.844,
+      "ci_hi": 2.532,
+      "p_two_sided": 0.0
+    },
+    "R@10": {
+      "diff": 2.204,
+      "ci_lo": 1.8400000000000003,
+      "ci_hi": 2.5693333333333337,
+      "p_two_sided": 0.0
+    }
+  },
+  {
+    "comparison": "InfoNCE + QAGP-H (index-side projection)  vs  InfoNCE + raw",
+    "R@1": {
+      "diff": 2.2440000000000007,
+      "ci_lo": 1.9266666666666667,
+      "ci_hi": 2.572,
+      "p_two_sided": 0.0
+    },
+    "R@10": {
+      "diff": 2.3640000000000003,
+      "ci_lo": 1.9880000000000004,
+      "ci_hi": 2.745333333333333,
+      "p_two_sided": 0.0
+    }
+  },
+  {
+    "comparison": "InfoNCE + QAGP-Q (query-side projection)  vs  InfoNCE + raw",
+    "R@1": {
+      "diff": 2.3733333333333335,
+      "ci_lo": 2.025333333333333,
+      "ci_hi": 2.7346999999999997,
+      "p_two_sided": 0.0
+    },
+    "R@10": {
+      "diff": 2.774666666666667,
+      "ci_lo": 2.378633333333333,
+      "ci_hi": 3.169333333333333,
+      "p_two_sided": 0.0
+    }
+  },
+  {
+    "comparison": "InfoNCE + QAGP-Q (query-side projection)  vs  InfoNCE + Inverted softmax",
+    "R@1": {
+      "diff": 0.1546666666666667,
+      "ci_lo": -0.0026666666666666397,
+      "ci_hi": 0.3106666666666667,
+      "p_two_sided": 0.054
+    },
+    "R@10": {
+      "diff": 0.39466666666666667,
+      "ci_lo": 0.2173333333333334,
+      "ci_hi": 0.5733333333333334,
+      "p_two_sided": 0.0
+    }
+  },
+  {
+    "comparison": "InfoNCE + QAGP-Q (query-side projection)  vs  InfoNCE + CSLS",
+    "R@1": {
+      "diff": 0.14533333333333337,
+      "ci_lo": -0.05603333333333332,
+      "ci_hi": 0.34933333333333333,
+      "p_two_sided": 0.162
+    },
+    "R@10": {
+      "diff": 0.36399999999999993,
+      "ci_lo": 0.11063333333333325,
+      "ci_hi": 0.6213333333333333,
+      "p_two_sided": 0.0048
+    }
+  },
+  {
+    "comparison": "InfoNCE + QAGP-H (index-side projection)  vs  InfoNCE + Inverted softmax",
+    "R@1": {
+      "diff": 0.025333333333333315,
+      "ci_lo": -0.148,
+      "ci_hi": 0.19733333333333333,
+      "p_two_sided": 0.7758
+    },
+    "R@10": {
+      "diff": -0.01600000000000005,
+      "ci_lo": -0.2466666666666667,
+      "ci_hi": 0.2133333333333333,
+      "p_two_sided": 0.8938
+    }
+  },
+  {
+    "comparison": "InfoNCE + QB-Norm (query-gated)  vs  InfoNCE + Inverted softmax",
+    "R@1": {
+      "diff": -0.034666666666666686,
+      "ci_lo": -0.09866666666666672,
+      "ci_hi": 0.029333333333333288,
+      "p_two_sided": 0.2854
+    },
+    "R@10": {
+      "diff": -0.1760000000000001,
+      "ci_lo": -0.2440000000000001,
+      "ci_hi": -0.11066666666666672,
+      "p_two_sided": 0.0
+    }
+  },
+  {
+    "comparison": "InfoNCE + Inverted softmax  vs  InfoNCE + CSLS",
+    "R@1": {
+      "diff": -0.009333333333333332,
+      "ci_lo": -0.17866666666666664,
+      "ci_hi": 0.1613333333333333,
+      "p_two_sided": 0.9122
+    },
+    "R@10": {
+      "diff": -0.030666666666666727,
+      "ci_lo": -0.25866666666666677,
+      "ci_hi": 0.19466666666666665,
+      "p_two_sided": 0.7734
+    }
+  },
+  {
+    "comparison": "InfoNCE+SWD + QAGP-Q (query-side projection)  vs  InfoNCE + QAGP-Q (query-side projection)",
+    "R@1": {
+      "diff": -0.19866666666666666,
+      "ci_lo": -0.372,
+      "ci_hi": -0.025333333333333388,
+      "p_two_sided": 0.022
+    },
+    "R@10": {
+      "diff": -0.09866666666666667,
+      "ci_lo": -0.2786666666666667,
+      "ci_hi": 0.0773333333333332,
+      "p_two_sided": 0.2752
+    }
+  },
+  {
+    "comparison": "InfoNCE+KL-geo + QAGP-Q (query-side projection)  vs  InfoNCE + QAGP-Q (query-side projection)",
+    "R@1": {
+      "diff": -0.12399999999999996,
+      "ci_lo": -0.3173333333333332,
+      "ci_hi": 0.07333333333333333,
+      "p_two_sided": 0.211
+    },
+    "R@10": {
+      "diff": -0.13599999999999993,
+      "ci_lo": -0.34933333333333333,
+      "ci_hi": 0.07466666666666666,
+      "p_two_sided": 0.211
+    }
+  },
+  {
+    "comparison": "InfoNCE+SWD+KL-geo + QAGP-Q (query-side projection)  vs  InfoNCE + QAGP-Q (query-side projection)",
+    "R@1": {
+      "diff": -0.07466666666666666,
+      "ci_lo": -0.2786666666666667,
+      "ci_hi": 0.13333333333333336,
+      "p_two_sided": 0.4712
+    },
+    "R@10": {
+      "diff": -0.1506666666666666,
+      "ci_lo": -0.37333333333333335,
+      "ci_hi": 0.06933333333333333,
+      "p_two_sided": 0.174
+    }
+  },
+  {
+    "comparison": "InfoNCE+SWD + raw  vs  InfoNCE + raw",
+    "R@1": {
+      "diff": -0.2679999999999999,
+      "ci_lo": -0.3999999999999999,
+      "ci_hi": -0.1346666666666666,
+      "p_two_sided": 0.0
+    },
+    "R@10": {
+      "diff": -0.2439999999999999,
+      "ci_lo": -0.3946666666666666,
+      "ci_hi": -0.09466666666666664,
+      "p_two_sided": 0.0014
+    }
+  },
+  {
+    "comparison": "InfoNCE+KL-geo + raw  vs  InfoNCE + raw",
+    "R@1": {
+      "diff": -0.2439999999999999,
+      "ci_lo": -0.4666666666666665,
+      "ci_hi": -0.03599999999999997,
+      "p_two_sided": 0.0212
+    },
+    "R@10": {
+      "diff": -0.5826666666666666,
+      "ci_lo": -0.8213666666666666,
+      "ci_hi": -0.348,
+      "p_two_sided": 0.0
+    }
+  },
+  {
+    "comparison": "InfoNCE+SWD+KL-geo + raw  vs  InfoNCE + raw",
+    "R@1": {
+      "diff": -0.3239999999999999,
+      "ci_lo": -0.5466666666666665,
+      "ci_hi": -0.11330000000000037,
+      "p_two_sided": 0.0026
+    },
+    "R@10": {
+      "diff": -0.6453333333333332,
+      "ci_lo": -0.8893666666666666,
+      "ci_hi": -0.3946666666666665,
+      "p_two_sided": 0.0
+    }
+  }
+]

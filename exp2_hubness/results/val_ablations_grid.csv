@@ -1,0 +1,193 @@
+model,variant,setting,R@1,R@10
+nce_s0,raw InfoNCE,-,30.64,66.32000000000001
+nce_s0,IS (reference),tau=0.01,33.6,68.66
+nce_s0,A centering,no hub correction,28.54,62.88
+nce_s0,A centering + IS,tau=0.01,29.799999999999997,65.74
+nce_s0,A centering + IS,tau=0.02,31.019999999999996,66.36
+nce_s0,B local query projection + IS,K=5 tq=0.01 g=0.05,33.48,69.14
+nce_s0,B local query projection + IS,K=5 tq=0.01 g=0.1,33.1,68.64
+nce_s0,B local query projection + IS,K=5 tq=0.01 g=0.2,30.9,66.92
+nce_s0,B local query projection + IS,K=5 tq=0.01 g=0.35,25.759999999999998,61.199999999999996
+nce_s0,B local query projection + IS,K=5 tq=0.03 g=0.05,33.44,68.92
+nce_s0,B local query projection + IS,K=5 tq=0.03 g=0.1,33.26,68.67999999999999
+nce_s0,B local query projection + IS,K=5 tq=0.03 g=0.2,31.5,66.9
+nce_s0,B local query projection + IS,K=5 tq=0.03 g=0.35,26.939999999999998,62.62
+nce_s0,B local query projection + IS,K=20 tq=0.01 g=0.05,33.36,69.14
+nce_s0,B local query projection + IS,K=20 tq=0.01 g=0.1,33.12,68.82000000000001
+nce_s0,B local query projection + IS,K=20 tq=0.01 g=0.2,31.06,67.02
+nce_s0,B local query projection + IS,K=20 tq=0.01 g=0.35,26.02,61.980000000000004
+nce_s0,B local query projection + IS,K=20 tq=0.03 g=0.05,33.48,68.89999999999999
+nce_s0,B local query projection + IS,K=20 tq=0.03 g=0.1,33.379999999999995,68.46
+nce_s0,B local query projection + IS,K=20 tq=0.03 g=0.2,31.879999999999995,67.32000000000001
+nce_s0,B local query projection + IS,K=20 tq=0.03 g=0.35,27.900000000000002,62.980000000000004
+nce_s0,B local query projection + IS,K=50 tq=0.01 g=0.05,33.42,69.08
+nce_s0,B local query projection + IS,K=50 tq=0.01 g=0.1,33.1,68.78
+nce_s0,B local query projection + IS,K=50 tq=0.01 g=0.2,31.180000000000003,67.16
+nce_s0,B local query projection + IS,K=50 tq=0.01 g=0.35,26.02,62.0
+nce_s0,B local query projection + IS,K=50 tq=0.03 g=0.05,33.4,68.7
+nce_s0,B local query projection + IS,K=50 tq=0.03 g=0.1,33.18,68.56
+nce_s0,B local query projection + IS,K=50 tq=0.03 g=0.2,32.08,67.2
+nce_s0,B local query projection + IS,K=50 tq=0.03 g=0.35,28.1,62.94
+nce_s0,C centred caption profile,k=50 g=0.05 beta=0.4,32.9,67.5
+nce_s0,C centred caption profile,k=50 g=0.05 beta=0.6,33.36,68.17999999999999
+nce_s0,C centred caption profile,k=50 g=0.05 beta=0.8,33.76,68.24
+nce_s0,C centred caption profile,k=50 g=0.1 beta=0.4,32.68,67.54
+nce_s0,C centred caption profile,k=50 g=0.1 beta=0.6,33.300000000000004,68.04
+nce_s0,C centred caption profile,k=50 g=0.1 beta=0.8,33.54,67.92
+nce_s0,C centred caption profile,k=50 g=0.2 beta=0.4,31.840000000000003,66.47999999999999
+nce_s0,C centred caption profile,k=50 g=0.2 beta=0.6,32.28,66.92
+nce_s0,C centred caption profile,k=50 g=0.2 beta=0.8,32.36,67.10000000000001
+nce_s0,D useful-hub protection,K=10 delta=0.025,33.32,68.7
+nce_s0,D useful-hub protection,K=10 delta=0.05,33.2,68.78
+nce_s0,D useful-hub protection,K=10 delta=0.1,32.58,68.38
+nce_s0,D useful-hub protection,K=10 delta=0.2,30.959999999999997,66.53999999999999
+nce_s0,D useful-hub protection,K=50 delta=0.025,33.4,68.67999999999999
+nce_s0,D useful-hub protection,K=50 delta=0.05,33.28,68.82000000000001
+nce_s0,D useful-hub protection,K=50 delta=0.1,33.0,68.42
+nce_s0,D useful-hub protection,K=50 delta=0.2,31.46,66.88
+nce_s0,E Sinkhorn,tau=0.01 iters=2,33.36,68.64
+nce_s0,E Sinkhorn,tau=0.01 iters=3,33.52,68.62
+nce_s0,E Sinkhorn,tau=0.01 iters=5,33.5,68.56
+nce_s0,E Sinkhorn,tau=0.015 iters=2,33.14,68.60000000000001
+nce_s0,E Sinkhorn,tau=0.015 iters=3,33.06,68.5
+nce_s0,E Sinkhorn,tau=0.015 iters=5,32.96,68.44
+nce_s0,E Sinkhorn,tau=0.02 iters=2,32.6,68.10000000000001
+nce_s0,E Sinkhorn,tau=0.02 iters=3,32.56,68.2
+nce_s0,E Sinkhorn,tau=0.02 iters=5,32.66,68.14
+nce_s0,F zero-shot geometry + IS,w=0.1 tau=0.01,33.36,68.47999999999999
+nce_s0,F zero-shot geometry + IS,w=0.1 tau=0.015,33.42,68.8
+nce_s0,F zero-shot geometry + IS,w=0.1 tau=0.02,32.86,68.24
+nce_s0,F zero-shot geometry + IS,w=0.2 tau=0.01,33.239999999999995,68.10000000000001
+nce_s0,F zero-shot geometry + IS,w=0.2 tau=0.015,33.56,68.56
+nce_s0,F zero-shot geometry + IS,w=0.2 tau=0.02,33.36,68.30000000000001
+nce_s0,F zero-shot geometry + IS,w=0.3 tau=0.01,33.019999999999996,67.66
+nce_s0,F zero-shot geometry + IS,w=0.3 tau=0.015,33.42,68.64
+nce_s0,F zero-shot geometry + IS,w=0.3 tau=0.02,33.44,68.22
+nce_s1,raw InfoNCE,-,30.759999999999998,66.3
+nce_s1,IS (reference),tau=0.01,33.239999999999995,68.32000000000001
+nce_s1,A centering,no hub correction,28.46,63.239999999999995
+nce_s1,A centering + IS,tau=0.01,30.320000000000004,65.86
+nce_s1,A centering + IS,tau=0.02,31.240000000000002,66.56
+nce_s1,B local query projection + IS,K=5 tq=0.01 g=0.05,33.54,68.94
+nce_s1,B local query projection + IS,K=5 tq=0.01 g=0.1,33.06,68.38
+nce_s1,B local query projection + IS,K=5 tq=0.01 g=0.2,31.6,66.22
+nce_s1,B local query projection + IS,K=5 tq=0.01 g=0.35,26.340000000000003,60.74
+nce_s1,B local query projection + IS,K=5 tq=0.03 g=0.05,33.4,69.12
+nce_s1,B local query projection + IS,K=5 tq=0.03 g=0.1,33.46,68.38
+nce_s1,B local query projection + IS,K=5 tq=0.03 g=0.2,31.919999999999998,66.64
+nce_s1,B local query projection + IS,K=5 tq=0.03 g=0.35,27.400000000000002,61.56
+nce_s1,B local query projection + IS,K=20 tq=0.01 g=0.05,33.58,69.08
+nce_s1,B local query projection + IS,K=20 tq=0.01 g=0.1,33.22,68.56
+nce_s1,B local query projection + IS,K=20 tq=0.01 g=0.2,31.680000000000003,66.28
+nce_s1,B local query projection + IS,K=20 tq=0.01 g=0.35,26.479999999999997,61.14000000000001
+nce_s1,B local query projection + IS,K=20 tq=0.03 g=0.05,33.68,69.1
+nce_s1,B local query projection + IS,K=20 tq=0.03 g=0.1,33.44,68.88
+nce_s1,B local query projection + IS,K=20 tq=0.03 g=0.2,32.12,66.84
+nce_s1,B local query projection + IS,K=20 tq=0.03 g=0.35,28.38,62.28
+nce_s1,B local query projection + IS,K=50 tq=0.01 g=0.05,33.5,69.08
+nce_s1,B local query projection + IS,K=50 tq=0.01 g=0.1,33.14,68.62
+nce_s1,B local query projection + IS,K=50 tq=0.01 g=0.2,31.680000000000003,66.4
+nce_s1,B local query projection + IS,K=50 tq=0.01 g=0.35,26.52,61.28
+nce_s1,B local query projection + IS,K=50 tq=0.03 g=0.05,33.62,69.08
+nce_s1,B local query projection + IS,K=50 tq=0.03 g=0.1,33.44,68.89999999999999
+nce_s1,B local query projection + IS,K=50 tq=0.03 g=0.2,32.26,66.97999999999999
+nce_s1,B local query projection + IS,K=50 tq=0.03 g=0.35,28.7,61.96
+nce_s1,C centred caption profile,k=50 g=0.05 beta=0.4,32.62,68.34
+nce_s1,C centred caption profile,k=50 g=0.05 beta=0.6,33.12,68.36
+nce_s1,C centred caption profile,k=50 g=0.05 beta=0.8,33.239999999999995,68.32000000000001
+nce_s1,C centred caption profile,k=50 g=0.1 beta=0.4,32.34,67.82000000000001
+nce_s1,C centred caption profile,k=50 g=0.1 beta=0.6,32.9,67.66
+nce_s1,C centred caption profile,k=50 g=0.1 beta=0.8,33.08,67.7
+nce_s1,C centred caption profile,k=50 g=0.2 beta=0.4,31.319999999999997,66.58
+nce_s1,C centred caption profile,k=50 g=0.2 beta=0.6,31.78,66.84
+nce_s1,C centred caption profile,k=50 g=0.2 beta=0.8,31.740000000000002,66.86
+nce_s1,D useful-hub protection,K=10 delta=0.025,33.22,68.8
+nce_s1,D useful-hub protection,K=10 delta=0.05,33.300000000000004,68.76
+nce_s1,D useful-hub protection,K=10 delta=0.1,33.0,68.24
+nce_s1,D useful-hub protection,K=10 delta=0.2,31.14,66.08000000000001
+nce_s1,D useful-hub protection,K=50 delta=0.025,33.12,68.84
+nce_s1,D useful-hub protection,K=50 delta=0.05,33.339999999999996,68.8
+nce_s1,D useful-hub protection,K=50 delta=0.1,33.08,68.14
+nce_s1,D useful-hub protection,K=50 delta=0.2,31.759999999999998,66.58
+nce_s1,E Sinkhorn,tau=0.01 iters=2,33.72,68.84
+nce_s1,E Sinkhorn,tau=0.01 iters=3,33.660000000000004,68.84
+nce_s1,E Sinkhorn,tau=0.01 iters=5,33.62,68.72
+nce_s1,E Sinkhorn,tau=0.015 iters=2,33.22,68.74
+nce_s1,E Sinkhorn,tau=0.015 iters=3,33.239999999999995,68.66
+nce_s1,E Sinkhorn,tau=0.015 iters=5,33.36,68.56
+nce_s1,E Sinkhorn,tau=0.02 iters=2,32.940000000000005,68.4
+nce_s1,E Sinkhorn,tau=0.02 iters=3,33.0,68.28
+nce_s1,E Sinkhorn,tau=0.02 iters=5,32.940000000000005,68.26
+nce_s1,F zero-shot geometry + IS,w=0.1 tau=0.01,33.239999999999995,68.5
+nce_s1,F zero-shot geometry + IS,w=0.1 tau=0.015,33.900000000000006,68.94
+nce_s1,F zero-shot geometry + IS,w=0.1 tau=0.02,33.239999999999995,68.52000000000001
+nce_s1,F zero-shot geometry + IS,w=0.2 tau=0.01,33.32,68.28
+nce_s1,F zero-shot geometry + IS,w=0.2 tau=0.015,33.72,68.82000000000001
+nce_s1,F zero-shot geometry + IS,w=0.2 tau=0.02,33.6,68.52000000000001
+nce_s1,F zero-shot geometry + IS,w=0.3 tau=0.01,33.019999999999996,68.06
+nce_s1,F zero-shot geometry + IS,w=0.3 tau=0.015,33.58,68.5
+nce_s1,F zero-shot geometry + IS,w=0.3 tau=0.02,33.52,68.46
+nce_s2,raw InfoNCE,-,31.919999999999998,66.42
+nce_s2,IS (reference),tau=0.01,33.42,68.52000000000001
+nce_s2,A centering,no hub correction,28.860000000000003,63.3
+nce_s2,A centering + IS,tau=0.01,30.159999999999997,66.18
+nce_s2,A centering + IS,tau=0.02,31.019999999999996,66.78
+nce_s2,B local query projection + IS,K=5 tq=0.01 g=0.05,33.4,69.1
+nce_s2,B local query projection + IS,K=5 tq=0.01 g=0.1,33.5,68.97999999999999
+nce_s2,B local query projection + IS,K=5 tq=0.01 g=0.2,31.879999999999995,67.16
+nce_s2,B local query projection + IS,K=5 tq=0.01 g=0.35,26.0,61.18
+nce_s2,B local query projection + IS,K=5 tq=0.03 g=0.05,33.58,68.89999999999999
+nce_s2,B local query projection + IS,K=5 tq=0.03 g=0.1,33.68,69.08
+nce_s2,B local query projection + IS,K=5 tq=0.03 g=0.2,32.32,67.75999999999999
+nce_s2,B local query projection + IS,K=5 tq=0.03 g=0.35,27.52,62.86000000000001
+nce_s2,B local query projection + IS,K=20 tq=0.01 g=0.05,33.4,69.0
+nce_s2,B local query projection + IS,K=20 tq=0.01 g=0.1,33.5,69.0
+nce_s2,B local query projection + IS,K=20 tq=0.01 g=0.2,32.18,67.06
+nce_s2,B local query projection + IS,K=20 tq=0.01 g=0.35,26.56,61.82
+nce_s2,B local query projection + IS,K=20 tq=0.03 g=0.05,33.5,68.86
+nce_s2,B local query projection + IS,K=20 tq=0.03 g=0.1,33.64,68.92
+nce_s2,B local query projection + IS,K=20 tq=0.03 g=0.2,32.58,67.62
+nce_s2,B local query projection + IS,K=20 tq=0.03 g=0.35,28.139999999999997,63.13999999999999
+nce_s2,B local query projection + IS,K=50 tq=0.01 g=0.05,33.46,68.97999999999999
+nce_s2,B local query projection + IS,K=50 tq=0.01 g=0.1,33.5,68.92
+nce_s2,B local query projection + IS,K=50 tq=0.01 g=0.2,32.22,67.08
+nce_s2,B local query projection + IS,K=50 tq=0.01 g=0.35,26.56,61.7
+nce_s2,B local query projection + IS,K=50 tq=0.03 g=0.05,33.58,68.7
+nce_s2,B local query projection + IS,K=50 tq=0.03 g=0.1,33.56,68.67999999999999
+nce_s2,B local query projection + IS,K=50 tq=0.03 g=0.2,32.4,67.47999999999999
+nce_s2,B local query projection + IS,K=50 tq=0.03 g=0.35,28.48,62.86000000000001
+nce_s2,C centred caption profile,k=50 g=0.05 beta=0.4,32.6,68.08
+nce_s2,C centred caption profile,k=50 g=0.05 beta=0.6,33.239999999999995,68.17999999999999
+nce_s2,C centred caption profile,k=50 g=0.05 beta=0.8,33.26,68.44
+nce_s2,C centred caption profile,k=50 g=0.1 beta=0.4,32.64,67.94
+nce_s2,C centred caption profile,k=50 g=0.1 beta=0.6,32.96,67.96
+nce_s2,C centred caption profile,k=50 g=0.1 beta=0.8,32.58,68.24
+nce_s2,C centred caption profile,k=50 g=0.2 beta=0.4,31.759999999999998,66.86
+nce_s2,C centred caption profile,k=50 g=0.2 beta=0.6,32.28,66.8
+nce_s2,C centred caption profile,k=50 g=0.2 beta=0.8,32.2,66.86
+nce_s2,D useful-hub protection,K=10 delta=0.025,33.7,68.66
+nce_s2,D useful-hub protection,K=10 delta=0.05,33.660000000000004,68.8
+nce_s2,D useful-hub protection,K=10 delta=0.1,33.44,68.2
+nce_s2,D useful-hub protection,K=10 delta=0.2,31.540000000000003,66.12
+nce_s2,D useful-hub protection,K=50 delta=0.025,33.76,68.76
+nce_s2,D useful-hub protection,K=50 delta=0.05,33.92,68.76
+nce_s2,D useful-hub protection,K=50 delta=0.1,33.6,68.72
+nce_s2,D useful-hub protection,K=50 delta=0.2,32.32,67.08
+nce_s2,E Sinkhorn,tau=0.01 iters=2,33.26,69.12
+nce_s2,E Sinkhorn,tau=0.01 iters=3,33.239999999999995,68.86
+nce_s2,E Sinkhorn,tau=0.01 iters=5,33.26,68.86
+nce_s2,E Sinkhorn,tau=0.015 iters=2,33.18,68.94
+nce_s2,E Sinkhorn,tau=0.015 iters=3,33.18,68.96
+nce_s2,E Sinkhorn,tau=0.015 iters=5,33.14,68.88
+nce_s2,E Sinkhorn,tau=0.02 iters=2,32.58,68.5
+nce_s2,E Sinkhorn,tau=0.02 iters=3,32.48,68.5
+nce_s2,E Sinkhorn,tau=0.02 iters=5,32.46,68.5
+nce_s2,F zero-shot geometry + IS,w=0.1 tau=0.01,33.44,68.12
+nce_s2,F zero-shot geometry + IS,w=0.1 tau=0.015,33.52,69.06
+nce_s2,F zero-shot geometry + IS,w=0.1 tau=0.02,32.76,68.88
+nce_s2,F zero-shot geometry + IS,w=0.2 tau=0.01,33.2,67.80000000000001
+nce_s2,F zero-shot geometry + IS,w=0.2 tau=0.015,33.52,68.82000000000001
+nce_s2,F zero-shot geometry + IS,w=0.2 tau=0.02,33.28,68.88
+nce_s2,F zero-shot geometry + IS,w=0.3 tau=0.01,33.0,67.72
+nce_s2,F zero-shot geometry + IS,w=0.3 tau=0.015,33.48,68.74
+nce_s2,F zero-shot geometry + IS,w=0.3 tau=0.02,33.6,68.74

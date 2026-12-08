@@ -1,0 +1,23 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 83600.41it/s]
+[encode] nce_s1: test_img 5000, test_txt 25000, dis_img 60000, val_img 1000, val_txt 5000, valx_img 16287, bank_txt 200000  (40s)
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 66127.91it/s]
+[encode] nce_s2: test_img 5000, test_txt 25000, dis_img 60000, val_img 1000, val_txt 5000, valx_img 16287, bank_txt 200000  (40s)
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 64388.37it/s]
+[encode] swd0.03_s0: test_img 5000, test_txt 25000, dis_img 60000, val_img 1000, val_txt 5000, valx_img 16287, bank_txt 200000  (45s)
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 93703.79it/s]
+[encode] swd0.03_s1: test_img 5000, test_txt 25000, dis_img 60000, val_img 1000, val_txt 5000, valx_img 16287, bank_txt 200000  (39s)
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 88945.71it/s]
+[encode] swd0.03_s2: test_img 5000, test_txt 25000, dis_img 60000, val_img 1000, val_txt 5000, valx_img 16287, bank_txt 200000  (42s)
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 61769.95it/s]
+[encode] geo0.3_s0: test_img 5000, test_txt 25000, dis_img 60000, val_img 1000, val_txt 5000, valx_img 16287, bank_txt 200000  (69s)
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 55631.45it/s]
+[encode] geo0.3_s1: test_img 5000, test_txt 25000, dis_img 60000, val_img 1000, val_txt 5000, valx_img 16287, bank_txt 200000  (46s)
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 85257.05it/s]
+[encode] geo0.3_s2: test_img 5000, test_txt 25000, dis_img 60000, val_img 1000, val_txt 5000, valx_img 16287, bank_txt 200000  (38s)
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 65541.15it/s]
+[encode] swd0.03_geo0.3_s0: test_img 5000, test_txt 25000, dis_img 60000, val_img 1000, val_txt 5000, valx_img 16287, bank_txt 200000  (39s)
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 94328.59it/s]
+[encode] swd0.03_geo0.3_s1: test_img 5000, test_txt 25000, dis_img 60000, val_img 1000, val_txt 5000, valx_img 16287, bank_txt 200000  (38s)
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 93645.97it/s]
+[encode] swd0.03_geo0.3_s2: test_img 5000, test_txt 25000, dis_img 60000, val_img 1000, val_txt 5000, valx_img 16287, bank_txt 200000  (38s)

@@ -1,0 +1,201 @@
+........                                                                 [100%]
+8 passed in 0.82s
+[tune] zeroshot: 261 rows
+[tune] nce_s0: 522 rows
+[tune] nce_s1: 783 rows
+[tune] nce_s2: 1044 rows
+[tune] swd0.03_s0: 1305 rows
+[tune] swd0.03_s1: 1566 rows
+[tune] swd0.03_s2: 1827 rows
+[tune] geo0.3_s0: 2088 rows
+[tune] geo0.3_s1: 2349 rows
+[tune] geo0.3_s2: 2610 rows
+[tune] swd0.03_geo0.3_s0: 2871 rows
+[tune] swd0.03_geo0.3_s1: 3132 rows
+[tune] swd0.03_geo0.3_s2: 3393 rows
+[select] geo0.3: final=qagpq | raw {'val_R@10': 66.02} | csls {'k': 50, 'beta': 0.6, 'val_R@10': 68.02666666666666} | is {'tau': 0.0125, 'val_R@10': 68.59333333333335} | qbnorm {'tau': 0.0125, 'val_R@10': 68.54} | qagp {'k': 50, 'gamma': 0.05, 'beta': 0.7, 'val_R@10': 67.96} | qagpq {'K': 10, 'tq': 0.03, 'gamma': 0.06, 'tau': 0.0125, 'val_R@10': 68.83999999999999}
+[select] nce: final=qagpq | raw {'val_R@10': 66.34666666666668} | csls {'k': 50, 'beta': 0.8, 'val_R@10': 68.38000000000001} | is {'tau': 0.015, 'val_R@10': 68.80666666666667} | qbnorm {'tau': 0.015, 'val_R@10': 68.80666666666667} | qagp {'k': 50, 'gamma': 0.05, 'beta': 0.8, 'val_R@10': 68.33333333333333} | qagpq {'K': 10, 'tq': 0.03, 'gamma': 0.08, 'tau': 0.015, 'val_R@10': 69.3}
+[select] swd0.03: final=qagpq | raw {'val_R@10': 66.16666666666667} | csls {'k': 50, 'beta': 0.8, 'val_R@10': 68.32000000000001} | is {'tau': 0.015, 'val_R@10': 68.88000000000001} | qbnorm {'tau': 0.015, 'val_R@10': 68.84666666666668} | qagp {'k': 50, 'gamma': 0.05, 'beta': 0.7, 'val_R@10': 68.35333333333334} | qagpq {'K': 10, 'tq': 0.01, 'gamma': 0.04, 'tau': 0.0125, 'val_R@10': 69.2}
+[select] swd0.03_geo0.3: final=qagpq | raw {'val_R@10': 65.75999999999999} | csls {'k': 50, 'beta': 0.8, 'val_R@10': 67.98666666666666} | is {'tau': 0.0125, 'val_R@10': 68.48} | qbnorm {'tau': 0.0125, 'val_R@10': 68.42666666666666} | qagp {'k': 50, 'gamma': 0.05, 'beta': 0.8, 'val_R@10': 67.97333333333333} | qagpq {'K': 20, 'tq': 0.01, 'gamma': 0.06, 'tau': 0.0125, 'val_R@10': 68.88666666666667}
+[select] zeroshot: final=qagpq | raw {'val_R@10': 49.58} | csls {'k': 50, 'beta': 0.7, 'val_R@10': 58.120000000000005} | is {'tau': 0.015, 'val_R@10': 58.42} | qbnorm {'tau': 0.015, 'val_R@10': 58.4} | qagp {'k': 50, 'gamma': 0.1, 'beta': 0.7, 'val_R@10': 58.5} | qagpq {'K': 10, 'tq': 0.03, 'gamma': 0.06, 'tau': 0.015, 'val_R@10': 59.599999999999994}
+[test] zeroshot: R@10 65K raw 32.15 csls 40.09 is 40.15 qbnorm 39.64 qagp 40.38 qagpq 41.02 | skew N10 raw 7.46 csls 2.48 is 1.56 qbnorm 1.56 qagp 3.03 qagpq 1.53 (4s)
+[test] nce_s0: R@10 65K raw 47.06 csls 49.52 is 49.61 qbnorm 49.52 qagp 49.50 qagpq 49.86 | skew N10 raw 3.08 csls 1.50 is 1.35 qbnorm 1.35 qagp 1.93 qagpq 1.42 (3s)
+[test] nce_s1: R@10 65K raw 47.03 csls 49.47 is 49.33 qbnorm 49.12 qagp 49.37 qagpq 49.87 | skew N10 raw 3.31 csls 1.65 is 1.36 qbnorm 1.36 qagp 2.23 qagpq 1.42 (3s)
+[test] nce_s2: R@10 65K raw 47.24 csls 49.58 is 49.54 qbnorm 49.31 qagp 49.56 qagpq 49.93 | skew N10 raw 3.33 csls 1.58 is 1.33 qbnorm 1.33 qagp 2.15 qagpq 1.38 (3s)
+[test] swd0.03_s0: R@10 65K raw 46.85 csls 49.46 is 49.54 qbnorm 49.38 qagp 49.52 qagpq 49.91 | skew N10 raw 3.28 csls 1.53 is 1.34 qbnorm 1.34 qagp 2.21 qagpq 1.29 (4s)
+[test] swd0.03_s1: R@10 65K raw 46.84 csls 49.31 is 49.21 qbnorm 48.97 qagp 49.15 qagpq 49.70 | skew N10 raw 3.25 csls 1.65 is 1.34 qbnorm 1.34 qagp 2.39 qagpq 1.29 (4s)
+[test] swd0.03_s2: R@10 65K raw 46.92 csls 49.30 is 49.20 qbnorm 48.95 qagp 49.27 qagpq 49.75 | skew N10 raw 3.54 csls 1.64 is 1.31 qbnorm 1.31 qagp 2.48 qagpq 1.25 (4s)
+[test] geo0.3_s0: R@10 65K raw 46.57 csls 49.38 is 49.52 qbnorm 49.42 qagp 49.43 qagpq 49.96 | skew N10 raw 3.54 csls 1.84 is 1.26 qbnorm 1.24 qagp 1.79 qagpq 1.34 (4s)
+[test] geo0.3_s1: R@10 65K raw 46.42 csls 49.02 is 48.94 qbnorm 48.83 qagp 49.00 qagpq 49.40 | skew N10 raw 3.72 csls 1.82 is 1.27 qbnorm 1.27 qagp 1.98 qagpq 1.36 (3s)
+[test] geo0.3_s2: R@10 65K raw 46.60 csls 49.34 is 49.45 qbnorm 49.21 qagp 49.32 qagpq 49.89 | skew N10 raw 3.72 csls 1.81 is 1.25 qbnorm 1.25 qagp 1.89 qagpq 1.34 (3s)
+[test] swd0.03_geo0.3_s0: R@10 65K raw 46.46 csls 49.32 is 49.26 qbnorm 49.10 qagp 49.40 qagpq 49.88 | skew N10 raw 3.35 csls 1.41 is 1.26 qbnorm 1.25 qagp 1.69 qagpq 1.34 (3s)
+[test] swd0.03_geo0.3_s1: R@10 65K raw 46.46 csls 49.09 is 48.98 qbnorm 48.77 qagp 49.06 qagpq 49.46 | skew N10 raw 3.45 csls 1.51 is 1.25 qbnorm 1.23 qagp 1.90 qagpq 1.33 (3s)
+[test] swd0.03_geo0.3_s2: R@10 65K raw 46.48 csls 49.39 is 49.37 qbnorm 49.17 qagp 49.40 qagpq 49.87 | skew N10 raw 3.64 csls 1.48 is 1.25 qbnorm 1.24 qagp 1.87 qagpq 1.34 (3s)
+[hnsw] nce_s0 raw: exact R@10 47.06 ndis@90 478 B@500 45.09 B@1000 46.47 (build 10s)
+[hnsw] nce_s0 csls: exact R@10 49.52 ndis@90 523 B@500 46.97 B@1000 48.95 (build 10s)
+[hnsw] nce_s0 is: exact R@10 49.61 ndis@90 515 B@500 47.27 B@1000 48.97 (build 10s)
+[hnsw] nce_s0 qagp: exact R@10 49.50 ndis@90 479 B@500 47.24 B@1000 48.92 (build 10s)
+[hnsw] nce_s0 qagpq: exact R@10 49.86 ndis@90 441 B@500 47.51 B@1000 49.15 (build 10s)
+[hnsw] nce_s1 raw: exact R@10 47.03 ndis@90 478 B@500 45.15 B@1000 46.56 (build 10s)
+[hnsw] nce_s1 csls: exact R@10 49.47 ndis@90 515 B@500 47.17 B@1000 48.74 (build 10s)
+[hnsw] nce_s1 is: exact R@10 49.33 ndis@90 516 B@500 46.98 B@1000 48.63 (build 10s)
+[hnsw] nce_s1 qagp: exact R@10 49.37 ndis@90 476 B@500 47.30 B@1000 48.79 (build 10s)
+[hnsw] nce_s1 qagpq: exact R@10 49.87 ndis@90 442 B@500 47.61 B@1000 49.30 (build 10s)
+[hnsw] nce_s2 raw: exact R@10 47.24 ndis@90 478 B@500 45.47 B@1000 46.79 (build 10s)
+[hnsw] nce_s2 csls: exact R@10 49.58 ndis@90 523 B@500 47.27 B@1000 49.07 (build 10s)
+[hnsw] nce_s2 is: exact R@10 49.54 ndis@90 513 B@500 47.27 B@1000 49.02 (build 10s)
+[hnsw] nce_s2 qagp: exact R@10 49.56 ndis@90 484 B@500 47.31 B@1000 49.01 (build 10s)
+[hnsw] nce_s2 qagpq: exact R@10 49.93 ndis@90 439 B@500 47.83 B@1000 49.46 (build 10s)
+[ablation] nce_s0 done
+[ablation] nce_s1 done
+[ablation] nce_s2 done
+                      variant              setting   R@1  R@1_std  R@10  R@10_std  d_vs_raw  d_vs_IS
+                  A centering    no hub correction 28.62     0.21 63.14      0.23     -3.21    -5.36
+             A centering + IS             tau=0.02 31.09     0.13 66.57      0.21      0.22    -1.93
+B local query projection + IS  K=20 tq=0.01 g=0.05 33.45     0.12 69.07      0.07      2.73     0.57
+    C centred caption profile k=50 g=0.05 beta=0.8 33.42     0.29 68.33      0.10      1.99    -0.17
+      D useful-hub protection      K=50 delta=0.05 33.51     0.35 68.79      0.03      2.45     0.29
+                   E Sinkhorn     tau=0.01 iters=2 33.45     0.24 68.87      0.24      2.52     0.37
+    F zero-shot geometry + IS      w=0.1 tau=0.015 33.61     0.25 68.93      0.13      2.59     0.43
+               IS (reference)             tau=0.01 33.42     0.18 68.50      0.17      2.15     0.00
+                  raw InfoNCE                    - 31.11     0.71 66.35      0.06      0.00    -2.15
+## 1. Hubness of the uncorrected embeddings (65K index, exact search)
+| model | k | skew N_k | anti-hubs % | top-1% share % | top-5% share % | max N_k | p99 N_k |
+|---|---|---|---|---|---|---|---|
+| zero-shot CLIP | 1 | 14.96 | 84.47 | 32.68 | 67.58 | 84.00 | 6.00 |
+| zero-shot CLIP | 5 | 9.57 | 57.64 | 21.93 | 49.67 | 167.00 | 23.00 |
+| zero-shot CLIP | 10 | 7.46 | 41.48 | 17.76 | 43.38 | 229.00 | 41.00 |
+| zero-shot CLIP | 20 | 5.81 | 25.56 | 14.22 | 37.54 | 323.00 | 72.00 |
+| zero-shot CLIP | 50 | 4.03 | 9.75 | 10.25 | 30.33 | 518.00 | 143.00 |
+| InfoNCE | 1 | 6.31 ± 0.28 | 78.79 ± 0.11 | 17.66 ± 0.08 | 49.40 ± 0.21 | 38.33 ± 4.19 | 5.00 ± 0.00 |
+| InfoNCE | 5 | 4.22 ± 0.19 | 39.66 ± 0.16 | 9.58 ± 0.03 | 28.90 ± 0.12 | 88.33 ± 9.74 | 13.00 ± 0.00 |
+| InfoNCE | 10 | 3.24 ± 0.11 | 20.25 ± 0.09 | 7.43 ± 0.01 | 23.46 ± 0.05 | 110.33 ± 15.33 | 21.00 ± 0.00 |
+| InfoNCE | 20 | 2.45 ± 0.06 | 6.96 ± 0.14 | 5.77 ± 0.01 | 19.27 ± 0.02 | 132.33 ± 20.82 | 34.33 ± 0.47 |
+| InfoNCE | 50 | 1.68 ± 0.02 | 0.77 ± 0.03 | 4.24 ± 0.01 | 15.31 ± 0.02 | 187.00 ± 16.31 | 66.67 ± 0.47 |
+| InfoNCE+SWD | 1 | 7.26 ± 0.08 | 78.95 ± 0.12 | 17.94 ± 0.11 | 49.86 ± 0.25 | 50.67 ± 3.30 | 5.00 ± 0.00 |
+| InfoNCE+SWD | 5 | 4.38 ± 0.20 | 40.10 ± 0.15 | 9.82 ± 0.07 | 29.27 ± 0.13 | 97.67 ± 3.30 | 13.00 ± 0.00 |
+| InfoNCE+SWD | 10 | 3.35 ± 0.13 | 20.74 ± 0.16 | 7.62 ± 0.03 | 23.83 ± 0.05 | 120.33 ± 3.40 | 21.34 ± 0.47 |
+| InfoNCE+SWD | 20 | 2.52 ± 0.07 | 7.28 ± 0.14 | 5.92 ± 0.04 | 19.56 ± 0.02 | 145.67 ± 10.84 | 35.00 ± 0.00 |
+| InfoNCE+SWD | 50 | 1.72 ± 0.03 | 0.81 ± 0.03 | 4.32 ± 0.02 | 15.50 ± 0.02 | 185.33 ± 10.08 | 67.33 ± 0.47 |
+| InfoNCE+KL-geo | 1 | 7.08 ± 0.51 | 79.13 ± 0.09 | 18.11 ± 0.11 | 50.28 ± 0.12 | 43.00 ± 1.41 | 5.00 ± 0.00 |
+| InfoNCE+KL-geo | 5 | 4.75 ± 0.07 | 40.88 ± 0.10 | 10.09 ± 0.01 | 29.90 ± 0.08 | 97.67 ± 4.78 | 14.00 ± 0.00 |
+| InfoNCE+KL-geo | 10 | 3.66 ± 0.08 | 21.60 ± 0.17 | 7.84 ± 0.02 | 24.43 ± 0.08 | 130.67 ± 10.78 | 22.00 ± 0.00 |
+| InfoNCE+KL-geo | 20 | 2.71 ± 0.05 | 7.84 ± 0.10 | 6.11 ± 0.04 | 20.15 ± 0.11 | 164.33 ± 8.65 | 36.00 ± 0.00 |
+| InfoNCE+KL-geo | 50 | 1.84 ± 0.04 | 0.96 ± 0.01 | 4.47 ± 0.05 | 15.93 ± 0.09 | 234.00 ± 24.83 | 69.33 ± 0.47 |
+| InfoNCE+SWD+KL-geo | 1 | 6.73 ± 0.88 | 79.12 ± 0.05 | 18.14 ± 0.08 | 50.32 ± 0.04 | 39.67 ± 6.02 | 5.00 ± 0.00 |
+| InfoNCE+SWD+KL-geo | 5 | 4.38 ± 0.21 | 41.01 ± 0.21 | 10.04 ± 0.05 | 29.91 ± 0.05 | 88.33 ± 1.25 | 14.00 ± 0.00 |
+| InfoNCE+SWD+KL-geo | 10 | 3.48 ± 0.12 | 21.72 ± 0.15 | 7.82 ± 0.02 | 24.48 ± 0.07 | 122.00 ± 6.38 | 22.00 ± 0.00 |
+| InfoNCE+SWD+KL-geo | 20 | 2.63 ± 0.10 | 7.93 ± 0.11 | 6.12 ± 0.03 | 20.18 ± 0.12 | 150.00 ± 14.97 | 35.67 ± 0.47 |
+| InfoNCE+SWD+KL-geo | 50 | 1.81 ± 0.04 | 1.01 ± 0.03 | 4.47 ± 0.03 | 15.97 ± 0.09 | 226.00 ± 16.31 | 70.00 ± 0.82 |
+
+## 2. Test retrieval and hubness after correction (65K index; ★ = method chosen on validation)
+| model | method | seeds | R@1 | R@5 | R@10 | R@10 (5K) | skew N10 | anti-hubs % | top-1% share % | irrelevant top-10 slots % | failures with a harmful hub % |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| zero-shot CLIP | raw | 1 | 11.14 | 24.51 | 32.15 | 66.82 | 7.46 | 41.48 | 17.76 | 45.62 | 43.48 |
+| zero-shot CLIP | CSLS | 1 | 15.93 | 31.79 | 40.09 | 73.58 | 2.48 | 14.19 | 5.98 | 45.65 | 13.98 |
+| zero-shot CLIP | Inverted softmax | 1 | 15.83 | 31.68 | 40.15 | 74.01 | 1.56 | 13.65 | 4.87 | 45.14 | 6.16 |
+| zero-shot CLIP | QB-Norm (query-gated) | 1 | 15.73 | 31.19 | 39.64 | 74.00 | 1.56 | 13.47 | 4.85 | 45.16 | 7.46 |
+| zero-shot CLIP | QAGP-H (index-side projection) | 1 | 16.06 | 32.05 | 40.38 | 74.08 | 3.03 | 14.17 | 6.26 | 43.85 | 11.17 |
+| zero-shot CLIP | QAGP-Q (query-side projection) ★ | 1 | 16.50 | 32.73 | 41.02 | 74.92 | 1.53 | 12.45 | 4.75 | 43.11 | 4.67 |
+| InfoNCE | raw | 3 | 19.13 ± 0.07 | 37.78 ± 0.21 | 47.11 ± 0.09 | 81.73 ± 0.06 | 3.24 ± 0.11 | 20.25 ± 0.09 | 7.43 ± 0.01 | 41.10 ± 0.06 | 19.07 ± 0.21 |
+| InfoNCE | CSLS | 3 | 21.35 ± 0.07 | 40.44 ± 0.14 | 49.52 ± 0.04 | 82.69 ± 0.05 | 1.58 ± 0.06 | 8.53 ± 0.03 | 4.28 ± 0.04 | 42.47 ± 0.06 | 7.07 ± 0.36 |
+| InfoNCE | Inverted softmax | 3 | 21.34 ± 0.13 | 40.19 ± 0.14 | 49.49 ± 0.12 | 82.82 ± 0.09 | 1.35 ± 0.01 | 10.24 ± 0.12 | 4.24 ± 0.01 | 42.18 ± 0.06 | 5.48 ± 0.07 |
+| InfoNCE | QB-Norm (query-gated) | 3 | 21.31 ± 0.14 | 40.01 ± 0.11 | 49.32 ± 0.16 | 82.82 ± 0.09 | 1.34 ± 0.01 | 10.05 ± 0.09 | 4.23 ± 0.01 | 42.07 ± 0.05 | 6.11 ± 0.11 |
+| InfoNCE | QAGP-H (index-side projection) | 3 | 21.37 ± 0.12 | 40.33 ± 0.10 | 49.48 ± 0.08 | 82.57 ± 0.05 | 2.10 ± 0.12 | 9.19 ± 0.06 | 4.79 ± 0.06 | 41.69 ± 0.08 | 6.93 ± 0.41 |
+| InfoNCE | QAGP-Q (query-side projection) ★ | 3 | 21.50 ± 0.05 | 40.61 ± 0.09 | 49.89 ± 0.03 | 83.11 ± 0.08 | 1.41 ± 0.02 | 10.37 ± 0.11 | 4.36 ± 0.01 | 40.73 ± 0.05 | 5.26 ± 0.09 |
+| InfoNCE+SWD | raw | 3 | 18.86 ± 0.09 | 37.49 ± 0.13 | 46.87 ± 0.04 | 81.59 ± 0.11 | 3.35 ± 0.13 | 20.74 ± 0.16 | 7.62 ± 0.03 | 41.20 ± 0.05 | 19.13 ± 0.06 |
+| InfoNCE+SWD | CSLS | 3 | 21.29 ± 0.14 | 40.22 ± 0.14 | 49.36 ± 0.07 | 82.75 ± 0.08 | 1.60 ± 0.05 | 8.52 ± 0.06 | 4.30 ± 0.02 | 42.50 ± 0.07 | 7.13 ± 0.33 |
+| InfoNCE+SWD | Inverted softmax | 3 | 21.17 ± 0.15 | 40.14 ± 0.07 | 49.32 ± 0.16 | 82.78 ± 0.17 | 1.33 ± 0.02 | 10.12 ± 0.12 | 4.21 ± 0.01 | 42.33 ± 0.07 | 5.44 ± 0.07 |
+| InfoNCE+SWD | QB-Norm (query-gated) | 3 | 21.10 ± 0.16 | 39.91 ± 0.05 | 49.10 ± 0.20 | 82.78 ± 0.18 | 1.33 ± 0.01 | 9.90 ± 0.09 | 4.20 ± 0.01 | 42.22 ± 0.04 | 6.09 ± 0.06 |
+| InfoNCE+SWD | QAGP-H (index-side projection) | 3 | 21.20 ± 0.11 | 40.16 ± 0.20 | 49.31 ± 0.16 | 82.63 ± 0.06 | 2.36 ± 0.11 | 9.76 ± 0.10 | 5.03 ± 0.07 | 41.31 ± 0.08 | 8.42 ± 0.39 |
+| InfoNCE+SWD | QAGP-Q (query-side projection) ★ | 3 | 21.30 ± 0.17 | 40.41 ± 0.07 | 49.79 ± 0.09 | 83.06 ± 0.16 | 1.28 ± 0.02 | 9.59 ± 0.12 | 4.12 ± 0.02 | 41.92 ± 0.05 | 4.99 ± 0.13 |
+| InfoNCE+KL-geo | raw | 3 | 18.88 ± 0.05 | 37.22 ± 0.10 | 46.53 ± 0.08 | 81.29 ± 0.08 | 3.66 ± 0.08 | 21.60 ± 0.17 | 7.84 ± 0.02 | 41.09 ± 0.03 | 20.30 ± 0.84 |
+| InfoNCE+KL-geo | CSLS | 3 | 21.04 ± 0.11 | 40.09 ± 0.18 | 49.25 ± 0.16 | 82.61 ± 0.04 | 1.82 ± 0.01 | 9.96 ± 0.14 | 4.67 ± 0.04 | 41.90 ± 0.09 | 10.41 ± 0.71 |
+| InfoNCE+KL-geo | Inverted softmax | 3 | 21.10 ± 0.12 | 40.07 ± 0.13 | 49.30 ± 0.26 | 82.55 ± 0.07 | 1.26 ± 0.01 | 9.64 ± 0.09 | 4.11 ± 0.02 | 42.53 ± 0.06 | 5.41 ± 0.42 |
+| InfoNCE+KL-geo | QB-Norm (query-gated) | 3 | 21.08 ± 0.10 | 39.84 ± 0.13 | 49.15 ± 0.24 | 82.55 ± 0.07 | 1.25 ± 0.01 | 9.39 ± 0.04 | 4.09 ± 0.02 | 42.38 ± 0.06 | 6.10 ± 0.42 |
+| InfoNCE+KL-geo | QAGP-H (index-side projection) | 3 | 21.23 ± 0.08 | 40.28 ± 0.18 | 49.25 ± 0.18 | 82.52 ± 0.12 | 1.89 ± 0.08 | 9.40 ± 0.07 | 4.70 ± 0.06 | 41.46 ± 0.09 | 8.52 ± 0.69 |
+| InfoNCE+KL-geo | QAGP-Q (query-side projection) ★ | 3 | 21.37 ± 0.10 | 40.39 ± 0.14 | 49.75 ± 0.25 | 82.84 ± 0.11 | 1.35 ± 0.01 | 9.89 ± 0.03 | 4.25 ± 0.02 | 41.26 ± 0.06 | 5.14 ± 0.41 |
+| InfoNCE+SWD+KL-geo | raw | 3 | 18.80 ± 0.04 | 37.15 ± 0.09 | 46.47 ± 0.01 | 81.23 ± 0.07 | 3.48 ± 0.12 | 21.72 ± 0.15 | 7.82 ± 0.02 | 41.16 ± 0.04 | 19.82 ± 0.32 |
+| InfoNCE+SWD+KL-geo | CSLS | 3 | 21.22 ± 0.07 | 40.20 ± 0.12 | 49.27 ± 0.13 | 82.40 ± 0.11 | 1.47 ± 0.04 | 8.44 ± 0.12 | 4.17 ± 0.03 | 42.55 ± 0.06 | 7.09 ± 0.30 |
+| InfoNCE+SWD+KL-geo | Inverted softmax | 3 | 21.12 ± 0.08 | 40.07 ± 0.03 | 49.20 ± 0.17 | 82.54 ± 0.05 | 1.25 ± 0.01 | 9.56 ± 0.09 | 4.09 ± 0.01 | 42.58 ± 0.01 | 5.27 ± 0.14 |
+| InfoNCE+SWD+KL-geo | QB-Norm (query-gated) | 3 | 21.07 ± 0.07 | 39.83 ± 0.00 | 49.01 ± 0.17 | 82.54 ± 0.05 | 1.24 ± 0.01 | 9.30 ± 0.07 | 4.07 ± 0.01 | 42.43 ± 0.01 | 5.96 ± 0.12 |
+| InfoNCE+SWD+KL-geo | QAGP-H (index-side projection) | 3 | 21.29 ± 0.09 | 40.18 ± 0.15 | 49.29 ± 0.16 | 82.43 ± 0.06 | 1.82 ± 0.09 | 8.98 ± 0.11 | 4.58 ± 0.06 | 41.72 ± 0.08 | 6.96 ± 0.42 |
+| InfoNCE+SWD+KL-geo | QAGP-Q (query-side projection) ★ | 3 | 21.42 ± 0.02 | 40.33 ± 0.07 | 49.74 ± 0.19 | 82.89 ± 0.05 | 1.34 ± 0.00 | 9.81 ± 0.12 | 4.23 ± 0.01 | 41.30 ± 0.06 | 5.07 ± 0.13 |
+
+## 3. Useful vs harmful hubs (hubs = top 1% of images by raw N10; harmful = >50% of its top-10 appearances are category-irrelevant)
+| model | method | # harmful hubs | # useful hubs | N10 of harmful hubs | Δ % | N10 of useful hubs | Δ % | useful share of hub slots % |
+|---|---|---|---|---|---|---|---|---|
+| zero-shot CLIP | raw | 252.00 | 398.00 | 16280.00 | +0.0 | 28122.00 | +0.0 | 61.57 |
+| zero-shot CLIP | CSLS | 252.00 | 398.00 | 3695.00 | -77.3 | 6850.00 | -75.6 | 66.87 |
+| zero-shot CLIP | Inverted softmax | 252.00 | 398.00 | 1458.00 | -91.0 | 2597.00 | -90.8 | 66.51 |
+| zero-shot CLIP | QB-Norm (query-gated) | 252.00 | 398.00 | 2032.00 | -87.5 | 3208.00 | -88.6 | 62.48 |
+| zero-shot CLIP | QAGP-H (index-side projection) | 252.00 | 398.00 | 2773.00 | -83.0 | 5164.00 | -81.6 | 66.56 |
+| zero-shot CLIP | QAGP-Q (query-side projection) | 252.00 | 398.00 | 1105.00 | -93.2 | 1931.00 | -93.1 | 66.40 |
+| InfoNCE | raw | 158.00 ± 1.41 | 492.00 ± 1.41 | 4284.33 ± 28.80 | +0.0 | 14300.67 ± 28.39 | +0.0 | 72.35 ± 0.25 |
+| InfoNCE | CSLS | 158.00 ± 1.41 | 492.00 ± 1.41 | 1435.67 ± 39.04 | -66.5 | 4894.33 ± 18.41 | -65.8 | 75.04 ± 0.58 |
+| InfoNCE | Inverted softmax | 158.00 ± 1.41 | 492.00 ± 1.41 | 1114.00 ± 31.63 | -74.0 | 3953.00 ± 51.33 | -72.4 | 75.73 ± 0.26 |
+| InfoNCE | QB-Norm (query-gated) | 158.00 ± 1.41 | 492.00 ± 1.41 | 1274.67 ± 24.46 | -70.2 | 4390.67 ± 67.04 | -69.3 | 74.48 ± 0.51 |
+| InfoNCE | QAGP-H (index-side projection) | 158.00 ± 1.41 | 492.00 ± 1.41 | 1415.00 ± 47.31 | -67.0 | 4781.67 ± 17.78 | -66.6 | 74.89 ± 0.55 |
+| InfoNCE | QAGP-Q (query-side projection) | 158.00 ± 1.41 | 492.00 ± 1.41 | 1053.00 ± 29.74 | -75.4 | 3702.33 ± 20.17 | -74.1 | 75.15 ± 0.56 |
+| InfoNCE+SWD | raw | 153.00 ± 3.74 | 497.00 ± 3.74 | 4259.33 ± 48.62 | +0.0 | 14782.00 ± 111.23 | +0.0 | 72.78 ± 0.38 |
+| InfoNCE+SWD | CSLS | 153.00 ± 3.74 | 497.00 ± 3.74 | 1383.33 ± 65.85 | -67.5 | 4896.67 ± 12.04 | -66.9 | 75.07 ± 0.51 |
+| InfoNCE+SWD | Inverted softmax | 153.00 ± 3.74 | 497.00 ± 3.74 | 1055.67 ± 5.31 | -75.2 | 3894.67 ± 49.82 | -73.6 | 75.90 ± 0.15 |
+| InfoNCE+SWD | QB-Norm (query-gated) | 153.00 ± 3.74 | 497.00 ± 3.74 | 1220.67 ± 22.31 | -71.3 | 4343.33 ± 36.81 | -70.6 | 74.73 ± 0.30 |
+| InfoNCE+SWD | QAGP-H (index-side projection) | 153.00 ± 3.74 | 497.00 ± 3.74 | 1635.67 ± 74.42 | -61.6 | 5813.00 ± 36.04 | -60.7 | 74.83 ± 0.31 |
+| InfoNCE+SWD | QAGP-Q (query-side projection) | 153.00 ± 3.74 | 497.00 ± 3.74 | 978.67 ± 21.85 | -77.0 | 3546.67 ± 13.91 | -76.0 | 75.74 ± 0.29 |
+| InfoNCE+KL-geo | raw | 154.67 ± 17.46 | 495.33 ± 17.46 | 4425.33 ± 444.79 | +0.0 | 15162.33 ± 401.78 | +0.0 | 71.82 ± 1.14 |
+| InfoNCE+KL-geo | CSLS | 154.67 ± 17.46 | 495.33 ± 17.46 | 2026.67 ± 209.73 | -54.2 | 7099.00 ± 210.19 | -53.2 | 74.05 ± 1.44 |
+| InfoNCE+KL-geo | Inverted softmax | 154.67 ± 17.46 | 495.33 ± 17.46 | 1048.00 ± 137.49 | -76.4 | 3643.67 ± 173.67 | -76.0 | 74.99 ± 1.96 |
+| InfoNCE+KL-geo | QB-Norm (query-gated) | 154.67 ± 17.46 | 495.33 ± 17.46 | 1231.00 ± 149.38 | -72.2 | 4140.33 ± 192.08 | -72.7 | 73.44 ± 1.65 |
+| InfoNCE+KL-geo | QAGP-H (index-side projection) | 154.67 ± 17.46 | 495.33 ± 17.46 | 1642.33 ± 205.39 | -63.0 | 5699.67 ± 189.56 | -62.4 | 73.98 ± 1.72 |
+| InfoNCE+KL-geo | QAGP-Q (query-side projection) | 154.67 ± 17.46 | 495.33 ± 17.46 | 981.00 ± 124.57 | -77.9 | 3407.67 ± 177.37 | -77.5 | 74.51 ± 2.03 |
+| InfoNCE+SWD+KL-geo | raw | 149.67 ± 8.65 | 500.33 ± 8.65 | 4307.00 ± 249.63 | +0.0 | 15251.33 ± 268.16 | +0.0 | 72.27 ± 0.32 |
+| InfoNCE+SWD+KL-geo | CSLS | 149.67 ± 8.65 | 500.33 ± 8.65 | 1353.67 ± 125.99 | -68.6 | 4850.00 ± 80.42 | -68.2 | 74.82 ± 0.88 |
+| InfoNCE+SWD+KL-geo | Inverted softmax | 149.67 ± 8.65 | 500.33 ± 8.65 | 1008.00 ± 72.17 | -76.6 | 3646.33 ± 54.71 | -76.1 | 75.40 ± 0.52 |
+| InfoNCE+SWD+KL-geo | QB-Norm (query-gated) | 149.67 ± 8.65 | 500.33 ± 8.65 | 1184.67 ± 70.92 | -72.5 | 4135.67 ± 84.36 | -72.9 | 74.00 ± 0.50 |
+| InfoNCE+SWD+KL-geo | QAGP-H (index-side projection) | 149.67 ± 8.65 | 500.33 ± 8.65 | 1339.00 ± 139.52 | -69.0 | 4707.33 ± 110.42 | -69.1 | 74.63 ± 1.09 |
+| InfoNCE+SWD+KL-geo | QAGP-Q (query-side projection) | 149.67 ± 8.65 | 500.33 ± 8.65 | 959.67 ± 68.24 | -77.7 | 3433.67 ± 68.36 | -77.5 | 75.14 ± 0.69 |
+
+## 4. Paired cluster bootstrap (65K index, seed-averaged hits, 10,000 resamples of the 5K test images)
+| comparison | Δ R@1 [95% CI] | p | Δ R@10 [95% CI] | p |
+|---|---|---|---|---|
+| InfoNCE + CSLS  vs  InfoNCE + raw | +2.23 [+1.91, +2.55] | 0.0000 | +2.41 [+2.04, +2.79] | 0.0000 |
+| InfoNCE + Inverted softmax  vs  InfoNCE + raw | +2.22 [+1.87, +2.58] | 0.0000 | +2.38 [+2.00, +2.77] | 0.0000 |
+| InfoNCE + QB-Norm (query-gated)  vs  InfoNCE + raw | +2.18 [+1.84, +2.53] | 0.0000 | +2.20 [+1.84, +2.57] | 0.0000 |
+| InfoNCE + QAGP-H (index-side projection)  vs  InfoNCE + raw | +2.24 [+1.93, +2.57] | 0.0000 | +2.36 [+1.99, +2.75] | 0.0000 |
+| InfoNCE + QAGP-Q (query-side projection)  vs  InfoNCE + raw | +2.37 [+2.03, +2.73] | 0.0000 | +2.77 [+2.38, +3.17] | 0.0000 |
+| InfoNCE + QAGP-Q (query-side projection)  vs  InfoNCE + Inverted softmax | +0.15 [-0.00, +0.31] | 0.0540 | +0.39 [+0.22, +0.57] | 0.0000 |
+| InfoNCE + QAGP-Q (query-side projection)  vs  InfoNCE + CSLS | +0.15 [-0.06, +0.35] | 0.1620 | +0.36 [+0.11, +0.62] | 0.0048 |
+| InfoNCE + QAGP-H (index-side projection)  vs  InfoNCE + Inverted softmax | +0.03 [-0.15, +0.20] | 0.7758 | -0.02 [-0.25, +0.21] | 0.8938 |
+| InfoNCE + QB-Norm (query-gated)  vs  InfoNCE + Inverted softmax | -0.03 [-0.10, +0.03] | 0.2854 | -0.18 [-0.24, -0.11] | 0.0000 |
+| InfoNCE + Inverted softmax  vs  InfoNCE + CSLS | -0.01 [-0.18, +0.16] | 0.9122 | -0.03 [-0.26, +0.19] | 0.7734 |
+| InfoNCE+SWD + QAGP-Q (query-side projection)  vs  InfoNCE + QAGP-Q (query-side projection) | -0.20 [-0.37, -0.03] | 0.0220 | -0.10 [-0.28, +0.08] | 0.2752 |
+| InfoNCE+KL-geo + QAGP-Q (query-side projection)  vs  InfoNCE + QAGP-Q (query-side projection) | -0.12 [-0.32, +0.07] | 0.2110 | -0.14 [-0.35, +0.07] | 0.2110 |
+| InfoNCE+SWD+KL-geo + QAGP-Q (query-side projection)  vs  InfoNCE + QAGP-Q (query-side projection) | -0.07 [-0.28, +0.13] | 0.4712 | -0.15 [-0.37, +0.07] | 0.1740 |
+| InfoNCE+SWD + raw  vs  InfoNCE + raw | -0.27 [-0.40, -0.13] | 0.0000 | -0.24 [-0.39, -0.09] | 0.0014 |
+| InfoNCE+KL-geo + raw  vs  InfoNCE + raw | -0.24 [-0.47, -0.04] | 0.0212 | -0.58 [-0.82, -0.35] | 0.0000 |
+| InfoNCE+SWD+KL-geo + raw  vs  InfoNCE + raw | -0.32 [-0.55, -0.11] | 0.0026 | -0.65 [-0.89, -0.39] | 0.0000 |
+
+## 5. HNSW on the 65K index, InfoNCE seeds 0-2 (faiss IndexHNSWFlat M=32, efC=200, 1 thread)
+| method | exact R@10 | ndis@90 | B@300 | B@500 | B@1000 | ANN recall@ef1024 |
+|---|---|---|---|---|---|---|
+| raw | 47.11 ± 0.09 | 477.84 ± 0.32 | – | 45.24 ± 0.17 | 46.61 ± 0.13 | 1.00 ± 0.00 |
+| CSLS | 49.52 ± 0.04 | 520.40 ± 3.97 | – | 47.14 ± 0.12 | 48.92 ± 0.14 | 1.00 ± 0.00 |
+| Inverted softmax | 49.49 ± 0.12 | 515.09 ± 1.31 | – | 47.17 ± 0.13 | 48.87 ± 0.17 | 1.00 ± 0.00 |
+| QAGP-H (index-side projection) | 49.48 ± 0.08 | 479.70 ± 3.46 | – | 47.28 ± 0.03 | 48.91 ± 0.09 | 1.00 ± 0.00 |
+| QAGP-Q (query-side projection) | 49.89 ± 0.03 | 440.83 ± 1.24 | – | 47.65 ± 0.13 | 49.30 ± 0.12 | 1.00 ± 0.00 |
+
+## 6. Validation ablations, InfoNCE seeds 0-2 (best setting of each variant; test never used)
+| variant | setting | R@1 | R@1_std | R@10 | R@10_std | d_vs_raw | d_vs_IS |
+|---|---|---|---|---|---|---|---|
+| A centering | no hub correction | 28.62 | 0.21 | 63.14 | 0.23 | -3.21 | -5.36 |
+| A centering + IS | tau=0.02 | 31.09 | 0.13 | 66.57 | 0.21 | +0.22 | -1.93 |
+| B local query projection + IS | K=20 tq=0.01 g=0.05 | 33.45 | 0.12 | 69.07 | 0.07 | +2.73 | +0.57 |
+| C centred caption profile | k=50 g=0.05 beta=0.8 | 33.42 | 0.29 | 68.33 | 0.10 | +1.99 | -0.17 |
+| D useful-hub protection | K=50 delta=0.05 | 33.51 | 0.35 | 68.79 | 0.03 | +2.45 | +0.29 |
+| E Sinkhorn | tau=0.01 iters=2 | 33.45 | 0.24 | 68.87 | 0.24 | +2.52 | +0.37 |
+| F zero-shot geometry + IS | w=0.1 tau=0.015 | 33.61 | 0.25 | 68.93 | 0.13 | +2.59 | +0.43 |
+| IS (reference) | tau=0.01 | 33.42 | 0.18 | 68.50 | 0.17 | +2.15 | +0.00 |
+| raw InfoNCE | - | 31.11 | 0.71 | 66.35 | 0.06 | +0.00 | -2.15 |
+
+EXP2 DONE

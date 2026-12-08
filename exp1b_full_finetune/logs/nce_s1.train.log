@@ -1,0 +1,15 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 91878.09it/s]
+[nce_s1] epoch 0 (zero-shot) val_r1=30.6600 val_r10=69.0200 val_gap=0.8250 val_dsw=0.6950
+/home/ssharma72/susmita/ProjectDL/exp1b_full_finetune/../exp1_gap_regularisation/train.py:133: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  scaler.step(opt); scaler.update(); sched.step()
+[nce_s1] ep 1 nce=0.6696 align=0.0000 geo=0.0000 bgap=0.922 | val R@1=42.72 R@10=81.20 gap=0.9677 dSW=0.9495 * (21s)
+[nce_s1] ep 2 nce=0.5009 align=0.0000 geo=0.0000 bgap=0.944 | val R@1=42.64 R@10=81.40 gap=0.9391 dSW=0.9108 * (21s)
+[nce_s1] ep 3 nce=0.4445 align=0.0000 geo=0.0000 bgap=0.938 | val R@1=42.98 R@10=81.64 gap=0.9395 dSW=0.9189 * (21s)
+[nce_s1] ep 4 nce=0.3937 align=0.0000 geo=0.0000 bgap=0.927 | val R@1=42.86 R@10=81.70 gap=0.9297 dSW=0.9016 * (21s)
+[nce_s1] ep 5 nce=0.3531 align=0.0000 geo=0.0000 bgap=0.912 | val R@1=43.82 R@10=82.62 gap=0.9204 dSW=0.8890 * (21s)
+[nce_s1] ep 6 nce=0.3146 align=0.0000 geo=0.0000 bgap=0.894 | val R@1=44.64 R@10=83.36 gap=0.8903 dSW=0.8245 * (21s)
+[nce_s1] ep 7 nce=0.2820 align=0.0000 geo=0.0000 bgap=0.878 | val R@1=45.58 R@10=83.84 gap=0.8755 dSW=0.7997 * (21s)
+[nce_s1] ep 8 nce=0.2647 align=0.0000 geo=0.0000 bgap=0.867 | val R@1=45.54 R@10=83.62 gap=0.8628 dSW=0.7794  (21s)
+[nce_s1] ep 9 nce=0.2494 align=0.0000 geo=0.0000 bgap=0.856 | val R@1=46.24 R@10=83.76 gap=0.8503 dSW=0.7585  (21s)
+[nce_s1] ep 10 nce=0.2500 align=0.0000 geo=0.0000 bgap=0.852 | val R@1=46.14 R@10=83.84 gap=0.8504 dSW=0.7587  (21s)

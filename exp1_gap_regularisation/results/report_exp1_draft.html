@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Experiment 1 Results</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@700;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: clinical research report, conclusion first, honest about a negative result.
+   IDEA: annual-report page: one solid trade-off chart carries the finding.
+   PICTURE: scatter of modality gap vs 65K recall for all 29 trained/zero-shot models, InfoNCE as the reference line.
+   COLOUR and TYPE: white/black, vermilion for the proposed SWD+KL loss; Sofia Sans Condensed + Instrument Sans.
+   LAYOUT: verdict + key figures, chart, final 3-seed table, significance, sweep, why, setup. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#120d0b);--ink:light-dark(#111,#f2ece8);--mute:light-dark(#5c5c5c,#a89f9a);--line:light-dark(#e3e3e3,#2e2623);--acc:#ff4a1c;--swd:light-dark(#1d5fa8,#6fa8e6);--geo:light-dark(#2d8a4e,#6bc98d);--cen:light-dark(#8a8a8a,#8f8784);--soft:light-dark(#fff2ee,#22140f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+h1,h2{font-family:"Sofia Sans Condensed",sans-serif;font-weight:800;line-height:1.05;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(32px,4.6vw,52px)}h2{font-size:clamp(24px,3vw,32px);margin-top:.2em}
+p{max-width:70ch}.mute{color:var(--mute)}small,.note{font-size:13px;color:var(--mute)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:24px;margin:28px 0 8px}
+.kpi b{display:block;font:800 clamp(32px,4vw,44px)/1 "Sofia Sans Condensed",sans-serif}.kpi span{font-size:14px;color:var(--mute)}
+.kpi.neg b{color:var(--acc)}
+.hero{border-top:6px solid var(--ink)}
+.fig{position:relative;min-height:420px;margin-top:12px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin-top:10px}.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:12px 0}th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{font-weight:600;font-size:13px;color:var(--mute);vertical-align:bottom;white-space:normal}td:first-child,th:first-child{text-align:left;white-space:normal}
+tr.ref td{font-weight:600}tr.prop td{background:var(--soft)}.neg{color:var(--acc)}
+.scroll{overflow-x:auto}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:32px}
+ul{padding-left:1.2em;max-width:72ch}li{margin:.35em 0}
+.alt{background:light-dark(#f6f6f6,#1a1310)}
+code{font-size:14px;overflow-wrap:anywhere}
+.toc{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:14px;margin-top:18px}.toc a{color:var(--ink)}
+html{scroll-padding-top:20px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+
+<section class="band hero"><div class="wrap">
+<p class="mute" style="margin:0 0 6px">ProjectDL · Experiment 1 (re-run) · MS-COCO Karpathy split · 4 Dec 2026</p>
+<h1>Adding sliced-Wasserstein and KL-geometry losses to InfoNCE closes the modality gap but does not raise recall</h1>
+<p>We trained CLIP ViT-B/32 with LoRA on 40K COCO images, using <b>L = InfoNCE + λa·d·SW₂² + λg·KL-geometry</b>. We trained 28 loss configurations, chose the best on validation, and retrained those with 3 seeds. The SWD term can drive the centroid gap from 0.88 to 0.01. Every added term costs recall, and the cost grows with the weight. The best configs come within 0.25 points of InfoNCE R@10 on the 65K gallery, but the difference is still statistically significant.</p>
+<div class="kpis">
+<div class="kpi"><b>47.12</b><span>InfoNCE t2i R@10, 65K gallery (3 seeds, ±0.12)</span></div>
+<div class="kpi neg"><b>−0.65</b><span>InfoNCE + SWD + KL-geo, the proposed loss (95% CI −0.90 to −0.40)</span></div>
+<div class="kpi"><b>0.88 → 0.01</b><span>centroid gap: InfoNCE vs strongest SWD+KL (seed 0)</span></div>
+<div class="kpi neg"><b>0 / 28</b><span>loss configs that beat InfoNCE on validation or test recall</span></div>
+</div>
+<nav class="toc scroll"><a href="#tradeoff">Gap vs recall</a><a href="#final">Final 3-seed table</a><a href="#sig">Significance</a><a href="#sweep">λ sweep</a><a href="#why">Why recall does not rise</a><a href="#setup">Setup</a></nav>
+</div></section>
+
+<section class="band" id="tradeoff"><div class="wrap">
+<h2>Closing the gap moves models down the recall axis, never up</h2>
+<p class="mute">Each dot is one trained model (seed 0, Karpathy 5K test + 60K distractors). The horizontal line is InfoNCE. No dot sits above it.</p>
+<div class="fig"><svg id="sc" role="img" aria-label="Scatter plot of modality gap versus text-to-image recall at 10 on the 65K gallery"></svg></div>
+<div class="legend"><span><i style="background:var(--ink)"></i>InfoNCE</span><span><i style="background:var(--swd)"></i>+ SWD</span><span><i style="background:var(--geo)"></i>+ KL-geo</span><span><i style="background:var(--acc)"></i>+ SWD + KL-geo (proposed)</span><span><i style="background:var(--cen)"></i>+ centroid (reference)</span></div>
+</div></section>
+
+<section class="band alt" id="final"><div class="wrap">
+<h2>Final models chosen on validation, mean ± std over 3 seeds</h2>
+<p>Selection rule, fixed before testing: per loss family, the config with the best <b>validation</b> R@10. We also took the config with the lowest gap among those within 0.5 points of InfoNCE on validation. Both rules picked weak settings: SWD λa=0.03 and KL λg=0.3. No SWD+KL config came within 0.5 validation points of InfoNCE, so that family has only its best-recall pick.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Model</th><th>t2i R@1 (5K)</th><th>t2i R@10 (5K)</th><th>i2t R@1 (5K)</th><th>RSUM (5K)</th><th>t2i R@10 (65K)</th><th>Centroid gap</th><th>d·SW₂²</th><th>HNSW ndis@90</th></tr></thead><tbody id="ft"></tbody></table></div>
+<p class="note">ndis@90 = distance computations per text query for HNSW to reach 90% of the exact top-10 on the 65K gallery (M=32, efC=200). Lower means cheaper search.</p>
+</div></section>
+
+<section class="band" id="sig"><div class="wrap grid2">
+<div>
+<h2>Every recall drop is statistically significant</h2>
+<p>Paired cluster bootstrap against InfoNCE. We averaged per-query hits over the 3 seeds, then resampled the 5K test images 10,000 times, keeping all 5 captions of each image.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>vs InfoNCE</th><th>R@10, 5K</th><th>R@10, 65K</th><th>R@1, 65K</th></tr></thead><tbody id="bt"></tbody></table></div>
+<p class="note">Cells show the difference in points with its 95% CI. A difference counts as significant when the CI excludes 0. The one non-significant result is SWD λa=0.03 on 5K R@1: −0.10 [−0.25, +0.06].</p>
+</div>
+<div>
+<h2>What the three terms do</h2>
+<ul>
+<li><b>SWD</b> closes the gap efficiently. At λa=0.1 the gap is 0.51, at 0.3 it is 0.19, and from λa=1 up it is ≤0.05. R@10 on the 65K gallery falls by 1.1, 2.5 and ≥2.9 points.</li>
+<li><b>KL-geometry</b> does what it is built to do: image kNN overlap with zero-shot CLIP rises from 0.54 to 0.68–0.83. But it holds the model near zero-shot neighbourhoods, which retrieve worse (zero-shot R@10 is 32.2), so recall falls 0.5–3.3 points.</li>
+<li><b>SWD + KL-geometry</b> matches whole distributions better than either term alone. Exact W₂² falls from 1.37 to 0.37, the lowest of any model. Recall still falls. KL does not rescue recall under SWD: at equal λa, adding KL changes 65K R@10 by −0.7 to +1.2 points, and no combination reaches InfoNCE.</li>
+<li><b>The centroid loss</b> closes the gap like SWD does (0.04 at λ=1) and also loses about 2.6 points of R@10. The loss itself is not the problem: closing the gap is.</li>
+</ul>
+</div>
+</div></section>
+
+<section class="band alt" id="sweep"><div class="wrap">
+<h2>Full sweep, seed 0 (28 trained configurations + zero-shot)</h2>
+<p class="mute">The val R@10 column drove selection. Test columns were only reported.</p>
+<div class="scroll"><table><thead><tr><th>Loss</th><th>λa</th><th>λg</th><th>val R@10</th><th>t2i R@10 5K</th><th>t2i R@10 65K</th><th>RSUM</th><th>gap</th><th>W₂² exact</th><th>img kNN overlap w/ zero-shot</th><th>ndis@90</th></tr></thead><tbody id="sw"></tbody></table></div>
+</div></section>
+
+<section class="band" id="why"><div class="wrap">
+<h2>Why closing the gap cannot by itself raise recall</h2>
+<p>For a fixed text query <i>q</i>, text→image retrieval ranks images by <i>q·x</i>. Shifting every image embedding by the same vector δ adds the constant <i>q·δ</i> to every score, so the ranking does not change. The centroid gap is mostly such a shared offset. Removing it does not reorder the candidates for a query; only the per-pair structure that InfoNCE learns does that. A gap penalty therefore spends LoRA capacity on a direction InfoNCE does not need, and in this experiment that cost recall every time.</p>
+<p>The same holds for search cost. Closing the gap with SWD alone made HNSW <b>more</b> expensive: ndis@90 rose from 477 to 598–633. Only the very strong SWD+KL settings (λa ≥ 10) brought it below InfoNCE, at a recall cost of 4.3–6.4 points.</p>
+<p><b>Conclusion for the report.</b> On MS-COCO the proposed objective works as a gap-closing and distribution-matching loss: gap 0.88→0.01, W₂² 1.37→0.37, and the relaxation chain ‖Δμ‖² ≤ d·SW₂² ≤ W₂² ≤ paired holds on all 37 evaluated models. It does not improve retrieval. A smaller modality gap is not a proxy for better cross-modal recall.</p>
+</div></section>
+
+<section class="band alt" id="setup"><div class="wrap grid2">
+<div><h2>Setup</h2><ul>
+<li>CLIP ViT-B/32 + LoRA (r=32, α=64, q/v projections of both towers, 1.97M trainable params). The logit scale is frozen at 100.</li>
+<li>40K Karpathy-train images, one random caption of 5 per image per epoch. 10 epochs, batch 256, AdamW lr 2e-4, cosine schedule. All losses are computed in fp32.</li>
+<li>SWD: d·SW₂² with 256 fresh random directions per step. KL-geometry: ½Σ KL(P<sub>zero-shot</sub> ‖ P<sub>student</sub>) within each modality, τ=0.05.</li>
+<li>Checkpoint = best-validation-R@10 epoch (5K val captions vs 5K-image val gallery). The test set was never used for any choice.</li>
+</ul></div>
+<div><h2>Evaluation and files</h2><ul>
+<li>Test: Karpathy 5K (5K images, 25K captions), and a 65K gallery (+60K train-pool distractors) for t2i recall and HNSW cost.</li>
+<li>Gap metrics on test embeddings: centroid gap, d·SW₂² (10K directions), exact W₂² (Hungarian, 5K×5K), linear separability.</li>
+<li>Code and raw logs: <code>ProjectDL/coco_exp1/</code>. Tables: <code>results/final.md</code>, <code>stageA.csv</code>, <code>bootstrap.json</code>. Figures: <code>results/fig_*.png</code>. Theory: <code>THEORY.md</code>.</li>
+<li>Total: 36 training runs (28 seed-0 sweep + 8 seed repeats of the 4 selected configs, InfoNCE included), about 3.5 GPU-hours on one RTX 5090.</li>
+</ul></div>
+</div></section>
+
+<script>
+{
+const S=[ // name, family, la, lg, val, t5k, t65, rsum, gap, w2, knn, ndis
+["InfoNCE","nce",0,0,83.42,81.83,47.06,437.1,.885,1.369,.535,477],
+["SWD","swd",.01,0,82.98,81.71,46.90,436.6,.858,1.358,.541,486],["SWD","swd",.03,0,83.04,81.59,46.84,435.5,.792,1.338,.550,504],
+["SWD","swd",.1,0,82.46,81.06,45.99,430.8,.506,1.289,.552,558],["SWD","swd",.3,0,81.28,80.35,44.58,425.4,.186,1.253,.532,598],
+["SWD","swd",1,0,81.48,79.92,44.20,423.1,.050,1.221,.520,612],["SWD","swd",3,0,81.08,79.47,43.82,420.4,.023,1.155,.518,633],
+["SWD","swd",10,0,79.66,78.50,42.57,415.7,.024,.956,.508,606],["SWD","swd",30,0,77.42,76.03,39.84,397.9,.017,.605,.469,519],
+["KL-geo","geo",0,.3,83.14,81.40,46.59,435.0,.894,1.387,.676,593],["KL-geo","geo",0,1,82.34,80.39,45.44,429.3,.886,1.398,.764,680],
+["KL-geo","geo",0,3,80.96,78.98,43.73,422.5,.875,1.401,.835,737],
+["SWD+KL-geo","sg",.03,.3,82.60,81.17,46.48,434.6,.863,1.361,.682,603],["SWD+KL-geo","sg",.03,1,82.24,80.54,45.40,429.6,.864,1.377,.767,676],
+["SWD+KL-geo","sg",.1,.3,82.40,80.96,46.03,433.6,.784,1.297,.687,639],["SWD+KL-geo","sg",.1,1,81.98,80.28,45.30,428.5,.815,1.327,.769,695],
+["SWD+KL-geo","sg",.3,.3,80.90,79.47,44.43,424.6,.425,.946,.634,639],["SWD+KL-geo","sg",.3,1,80.58,78.82,43.74,421.9,.600,1.077,.739,723],
+["SWD+KL-geo","sg",1,.3,80.52,78.82,43.54,418.4,.087,.651,.559,544],["SWD+KL-geo","sg",1,1,79.20,77.41,42.10,413.4,.159,.662,.659,603],
+["SWD+KL-geo","sg",3,.3,80.28,78.74,43.37,417.2,.029,.582,.533,505],["SWD+KL-geo","sg",3,1,79.56,77.56,42.02,410.5,.055,.595,.625,560],
+["SWD+KL-geo","sg",10,.3,79.84,78.35,42.71,412.4,.021,.491,.510,466],["SWD+KL-geo","sg",10,1,79.20,77.03,41.40,406.6,.031,.532,.589,510],
+["SWD+KL-geo","sg",30,.3,78.16,76.86,41.02,402.2,.011,.372,.474,432],["SWD+KL-geo","sg",30,1,78.12,76.51,40.70,398.7,.029,.445,.547,458],
+["Centroid","cen",1,0,81.56,80.22,44.45,425.4,.044,1.266,.516,591],["Centroid","cen",10,0,81.20,79.50,43.98,419.9,.023,1.202,.499,654],
+["Zero-shot CLIP","zs",null,null,null,66.82,32.15,361.8,.827,1.373,1,815]];
+const F=[ // name, cls, tR1, tR10, iR1, rsum, t65, gap, dsw, ndis
+["Zero-shot CLIP (no training)","","30.51","66.82","50.12","361.8","32.15","0.827","0.694","815"],
+["InfoNCE","ref","45.14 ± 0.13","81.73 ± 0.08","61.93 ± 0.52","436.9 ± 0.6","47.12 ± 0.12","0.883 ± 0.005","0.790","478 ± 1"],
+["+ SWD (λa=0.03)","","45.04 ± 0.06","81.60 ± 0.14","61.63 ± 0.57","435.6 ± 0.8","46.87 ± 0.05","0.785 ± 0.008","0.638","500 ± 4"],
+["+ KL-geo (λg=0.3)","","44.57 ± 0.29","81.29 ± 0.11","61.70 ± 0.09","434.4 ± 0.6","46.53 ± 0.09","0.893 ± 0.003","0.806","593 ± 7"],
+["+ SWD (λa=0.03) + KL-geo (λg=0.3)","prop","44.59 ± 0.11","81.23 ± 0.09","61.64 ± 0.12","434.4 ± 0.4","46.47 ± 0.01","0.863 ± 0.002","0.754","604 ± 3"]];
+const B=[["+ SWD (λa=0.03)","−0.14 [−0.25, −0.03]","−0.25 [−0.40, −0.10]","−0.26 [−0.39, −0.12]"],
+["+ KL-geo (λg=0.3)","−0.45 [−0.63, −0.26]","−0.58 [−0.82, −0.35]","−0.23 [−0.45, −0.02]"],
+["+ SWD + KL-geo","−0.51 [−0.70, −0.32]","−0.65 [−0.90, −0.40]","−0.32 [−0.54, −0.11]"]];
+const td=(v,c)=>`<td${c?` class="${c}"`:''}>${v}</td>`;
+document.getElementById('ft').innerHTML=F.map(r=>`<tr class="${r[1]}">${td(r[0])}${r.slice(2).map(v=>td(v)).join('')}</tr>`).join('');
+document.getElementById('bt').innerHTML=B.map(r=>`<tr>${td(r[0])}${r.slice(1).map(v=>td(v,'neg')).join('')}</tr>`).join('');
+const f=(v,d)=>v==null?'–':(+v).toFixed(d);
+document.getElementById('sw').innerHTML=S.map(r=>`<tr class="${r[1]=='nce'?'ref':r[1]=='sg'?'prop':''}">${td(r[0])}${td(r[1]=='zs'?'–':r[2])}${td(r[1]=='zs'?'–':r[3])}${td(f(r[4],2))}${td(f(r[5],2))}${td(f(r[6],2))}${td(f(r[7],1))}${td(f(r[8],3))}${td(f(r[9],3))}${td(f(r[10],2))}${td(r[11])}</tr>`).join('');
+
+const col={nce:'var(--ink)',swd:'var(--swd)',geo:'var(--geo)',sg:'var(--acc)',cen:'var(--cen)'};
+const s=document.getElementById('sc');
+const draw=()=>{const W=s.clientWidth,H=s.clientHeight,small=W<520;
+ const m={l:small?40:56,r:16,t:16,b:small?40:48},x0=0,x1=0.92,y0=39,y1=48;
+ const X=v=>m.l+(v-x0)/(x1-x0)*(W-m.l-m.r),Y=v=>H-m.b-(v-y0)/(y1-y0)*(H-m.t-m.b);
+ let g='';
+ for(let v=y0;v<=y1;v+=small?3:1)g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${m.l-8}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="var(--mute)">${v}</text>`;
+ for(let v=0;v<=0.9;v+=small?0.3:0.1)g+=`<text x="${X(v)}" y="${H-m.b+18}" text-anchor="middle" font-size="12" fill="var(--mute)">${v.toFixed(1)}</text>`;
+ const ref=47.06;
+ g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(ref)}" y2="${Y(ref)}" stroke="var(--ink)" stroke-dasharray="5 4"/>`;
+ g+=`<text x="${m.l+6}" y="${Y(ref)-7}" font-size="12" fill="var(--ink)">InfoNCE 47.06</text>`;
+ g+=`<text x="${(m.l+W-m.r)/2}" y="${H-6}" text-anchor="middle" font-size="13" fill="var(--mute)">centroid modality gap ‖μI − μT‖ (test) → larger gap</text>`;
+ g+=`<text transform="translate(13 ${(m.t+H-m.b)/2}) rotate(-90)" text-anchor="middle" font-size="13" fill="var(--mute)">t2i R@10, 65K gallery (%)</text>`;
+ for(const r of S){if(r[1]=='zs')continue;g+=`<circle cx="${X(r[8])}" cy="${Y(r[6])}" r="${r[1]=='nce'?7:5.5}" fill="${col[r[1]]}" fill-opacity="${r[1]=='nce'?1:.85}" stroke="var(--bg)" stroke-width="1.5"><title>${r[0]} λa=${r[2]} λg=${r[3]}: gap ${r[8]}, R@10 ${r[6]}</title></circle>`;}
+ if(!small){const lab=(r,t,dx,dy,a)=>`<text x="${X(r[8])+dx}" y="${Y(r[6])+dy}" font-size="11.5" text-anchor="${a||'start'}" fill="var(--mute)">${t}</text>`;
+  g+=lab(S[24],'SWD 30 + KL 0.3: gap 0.011',10,4);g+=lab(S[8],'SWD 30',10,4);g+=lab(S[11],'KL-geo 3',-10,4,'end');g+=lab(S[4],'SWD 0.3',8,14);}
+ s.innerHTML=g;};
+const ro=new ResizeObserver(draw);ro.observe(s);
+}
+</script>
+</body></html>

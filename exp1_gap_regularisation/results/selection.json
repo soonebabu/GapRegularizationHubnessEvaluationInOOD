@@ -1,0 +1,10 @@
+{
+  "nce_val_r10": 83.42,
+  "selected": {
+    "SWD:best-recall": "swd0.03",
+    "SWD:gap-at-iso-recall": "swd0.03",
+    "geo:best-recall": "geo0.3",
+    "geo:gap-at-iso-recall": "geo0.3",
+    "SWD+geo:best-recall": "swd0.03_geo0.3"
+  }
+}

@@ -1,0 +1,16 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 98479.91it/s]
+[swd0.1_geo0.3_s2] epoch 0 (zero-shot) val_r1=30.6600 val_r10=69.0200 val_gap=0.8250 val_dsw=0.6950
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 75648.39it/s]
+/home/ssharma72/susmita/ProjectDL/exp1b_full_finetune/../exp1_gap_regularisation/train.py:133: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  scaler.step(opt); scaler.update(); sched.step()
+[swd0.1_geo0.3_s2] ep 1 nce=0.6641 align=0.7584 geo=0.0984 bgap=0.863 | val R@1=41.42 R@10=79.54 gap=0.8547 dSW=0.7586 * (26s)
+[swd0.1_geo0.3_s2] ep 2 nce=0.5136 align=0.6908 geo=0.1430 bgap=0.823 | val R@1=41.98 R@10=80.96 gap=0.8064 dSW=0.6720 * (26s)
+[swd0.1_geo0.3_s2] ep 3 nce=0.4434 align=0.5952 geo=0.1473 bgap=0.764 | val R@1=43.46 R@10=82.26 gap=0.7422 dSW=0.5647 * (26s)
+[swd0.1_geo0.3_s2] ep 4 nce=0.3976 align=0.5042 geo=0.1496 bgap=0.706 | val R@1=43.76 R@10=82.04 gap=0.6719 dSW=0.4716  (25s)
+[swd0.1_geo0.3_s2] ep 5 nce=0.3570 align=0.4249 geo=0.1454 bgap=0.642 | val R@1=44.72 R@10=82.02 gap=0.6105 dSW=0.3914  (25s)
+[swd0.1_geo0.3_s2] ep 6 nce=0.3212 align=0.3554 geo=0.1454 bgap=0.584 | val R@1=45.70 R@10=81.92 gap=0.5591 dSW=0.3341  (26s)
+[swd0.1_geo0.3_s2] ep 7 nce=0.2911 align=0.3012 geo=0.1415 bgap=0.538 | val R@1=45.10 R@10=82.82 gap=0.5193 dSW=0.2834 * (26s)
+[swd0.1_geo0.3_s2] ep 8 nce=0.2737 align=0.2723 geo=0.1381 bgap=0.509 | val R@1=45.36 R@10=82.94 gap=0.4987 dSW=0.2626 * (26s)
+[swd0.1_geo0.3_s2] ep 9 nce=0.2557 align=0.2568 geo=0.1360 bgap=0.491 | val R@1=45.52 R@10=83.10 gap=0.4830 dSW=0.2465 * (26s)
+[swd0.1_geo0.3_s2] ep 10 nce=0.2530 align=0.2494 geo=0.1353 bgap=0.485 | val R@1=45.40 R@10=82.96 gap=0.4816 dSW=0.2449  (26s)

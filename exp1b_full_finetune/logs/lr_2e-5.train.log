@@ -1,0 +1,15 @@
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 82525.85it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[nce_lr2e-5_s0] epoch 0 (zero-shot) val_r1=30.6600 val_r10=69.0200 val_gap=0.8250 val_dsw=0.6950
+/home/ssharma72/susmita/ProjectDL/exp1b_full_finetune/../exp1_gap_regularisation/train.py:133: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  scaler.step(opt); scaler.update(); sched.step()
+[nce_lr2e-5_s0] ep 1 nce=0.6858 align=0.0000 geo=0.0000 bgap=0.945 | val R@1=40.28 R@10=78.80 gap=0.9890 dSW=1.0115 * (21s)
+[nce_lr2e-5_s0] ep 2 nce=0.5583 align=0.0000 geo=0.0000 bgap=0.978 | val R@1=40.02 R@10=78.60 gap=0.9798 dSW=0.9822  (21s)
+[nce_lr2e-5_s0] ep 3 nce=0.4839 align=0.0000 geo=0.0000 bgap=0.971 | val R@1=40.66 R@10=80.34 gap=0.9671 dSW=0.9559 * (21s)
+[nce_lr2e-5_s0] ep 4 nce=0.4192 align=0.0000 geo=0.0000 bgap=0.960 | val R@1=39.98 R@10=79.58 gap=0.9638 dSW=0.9662  (21s)
+[nce_lr2e-5_s0] ep 5 nce=0.3792 align=0.0000 geo=0.0000 bgap=0.952 | val R@1=42.64 R@10=81.62 gap=0.9438 dSW=0.9117 * (21s)
+[nce_lr2e-5_s0] ep 6 nce=0.3267 align=0.0000 geo=0.0000 bgap=0.931 | val R@1=44.82 R@10=82.10 gap=0.9199 dSW=0.8672 * (21s)
+[nce_lr2e-5_s0] ep 7 nce=0.2861 align=0.0000 geo=0.0000 bgap=0.913 | val R@1=44.64 R@10=83.06 gap=0.9113 dSW=0.8540 * (21s)
+[nce_lr2e-5_s0] ep 8 nce=0.2521 align=0.0000 geo=0.0000 bgap=0.898 | val R@1=46.22 R@10=83.28 gap=0.8906 dSW=0.8185 * (21s)
+[nce_lr2e-5_s0] ep 9 nce=0.2336 align=0.0000 geo=0.0000 bgap=0.883 | val R@1=46.14 R@10=83.62 gap=0.8773 dSW=0.7958 * (21s)
+[nce_lr2e-5_s0] ep 10 nce=0.2223 align=0.0000 geo=0.0000 bgap=0.878 | val R@1=46.42 R@10=83.78 gap=0.8759 dSW=0.7933 * (21s)

@@ -1,0 +1,66 @@
+== step 0: learning rate Fri Dec  4 04:50:08 PM EST 2026
+[nce_lr5e-6_s0] ep 10 nce=0.2897 align=0.0000 geo=0.0000 bgap=0.856 | val R@1=46.16 R@10=83.68 gap=0.8545 dSW=0.7693  (21s)
+[nce_lr1e-5_s0] ep 10 nce=0.2446 align=0.0000 geo=0.0000 bgap=0.855 | val R@1=45.62 R@10=83.98 gap=0.8535 dSW=0.7627  (21s)
+[nce_lr2e-5_s0] ep 10 nce=0.2223 align=0.0000 geo=0.0000 bgap=0.878 | val R@1=46.42 R@10=83.78 gap=0.8759 dSW=0.7933 * (21s)
+chosen lr = 1e-5
+== step 1: stage A Fri Dec  4 04:50:08 PM EST 2026
+[nce_s0] t2i5k R@1/5/10 46.28/73.81/83.04 i2t5k R@1 62.88 t2i65k R@10 48.05 rsum 442.6 | gap 0.8560 dmu2 0.7362 dSW 0.7508 W2 1.3910 paired 1.4082 lin 1.000 | geo img 0.511 | ndis@90 473 ratio 1.46 R10@500 46.03 (73s hnsw)
+[swd0.01_s0] t2i5k R@1/5/10 46.57/73.50/83.00 i2t5k R@1 62.84 t2i65k R@10 48.24 rsum 442.8 | gap 0.7881 dmu2 0.6245 dSW 0.6429 W2 1.3448 paired 1.3626 lin 1.000 | geo img 0.513 | ndis@90 478 ratio 1.48 R10@500 46.16 (75s hnsw)
+[swd0.03_s0] t2i5k R@1/5/10 46.28/73.62/82.78 i2t5k R@1 62.00 t2i65k R@10 47.99 rsum 441.3 | gap 0.6336 dmu2 0.4042 dSW 0.4289 W2 1.2617 paired 1.2801 lin 1.000 | geo img 0.521 | ndis@90 501 ratio 1.56 R10@500 45.59 (76s hnsw)
+[swd0.1_s0] t2i5k R@1/5/10 44.94/72.36/81.97 i2t5k R@1 60.60 t2i65k R@10 46.64 rsum 434.5 | gap 0.2761 dmu2 0.0771 dSW 0.0984 W2 1.1201 paired 1.1380 lin 0.997 | geo img 0.508 | ndis@90 516 ratio 1.65 R10@500 44.33 (76s hnsw)
+[swd0.3_s0] t2i5k R@1/5/10 44.77/72.02/81.72 i2t5k R@1 61.04 t2i65k R@10 46.76 rsum 434.1 | gap 0.0827 dmu2 0.0072 dSW 0.0253 W2 1.0766 paired 1.0941 lin 0.921 | geo img 0.496 | ndis@90 528 ratio 1.68 R10@500 44.39 (75s hnsw)
+[swd1_s0] t2i5k R@1/5/10 45.32/72.66/82.16 i2t5k R@1 61.18 t2i65k R@10 47.20 rsum 436.4 | gap 0.0278 dmu2 0.0009 dSW 0.0124 W2 0.9782 paired 0.9956 lin 0.645 | geo img 0.501 | ndis@90 531 ratio 1.63 R10@500 44.87 (78s hnsw)
+[swd3_s0] t2i5k R@1/5/10 45.32/72.74/82.04 i2t5k R@1 60.60 t2i65k R@10 47.17 rsum 435.9 | gap 0.0169 dmu2 0.0004 dSW 0.0062 W2 0.7085 paired 0.7251 lin 0.566 | geo img 0.489 | ndis@90 492 ratio 1.48 R10@500 45.39 (81s hnsw)
+[swd10_s0] t2i5k R@1/5/10 44.20/72.12/81.88 i2t5k R@1 59.22 t2i65k R@10 46.40 rsum 431.7 | gap 0.0138 dmu2 0.0002 dSW 0.0021 W2 0.3558 paired 0.3705 lin 0.573 | geo img 0.445 | ndis@90 398 ratio 1.16 R10@500 45.34 (82s hnsw)
+[swd30_s0] t2i5k R@1/5/10 42.86/70.54/80.70 i2t5k R@1 55.96 t2i65k R@10 45.34 rsum 421.0 | gap 0.0086 dmu2 0.0001 dSW 0.0010 W2 0.2136 paired 0.2263 lin 0.550 | geo img 0.412 | ndis@90 343 ratio 1.04 R10@500 44.57 (78s hnsw)
+[geo0.3_s0] t2i5k R@1/5/10 46.43/73.48/82.97 i2t5k R@1 63.24 t2i65k R@10 48.10 rsum 443.0 | gap 0.9021 dmu2 0.8116 dSW 0.8274 W2 1.4195 paired 1.4350 lin 1.000 | geo img 0.642 | ndis@90 581 ratio 1.71 R10@500 44.58 (81s hnsw)
+[geo1_s0] t2i5k R@1/5/10 45.78/72.86/82.26 i2t5k R@1 62.80 t2i65k R@10 47.48 rsum 440.0 | gap 0.9023 dmu2 0.8115 dSW 0.8308 W2 1.4325 paired 1.4475 lin 1.000 | geo img 0.722 | ndis@90 626 ratio 1.82 R10@500 43.44 (80s hnsw)
+[geo3_s0] t2i5k R@1/5/10 44.44/71.52/81.23 i2t5k R@1 61.42 t2i65k R@10 46.22 rsum 433.7 | gap 0.9043 dmu2 0.8144 dSW 0.8323 W2 1.4391 paired 1.4536 lin 1.000 | geo img 0.767 | ndis@90 670 ratio 1.97 R10@500 42.13 (79s hnsw)
+[swd0.03_geo0.3_s0] t2i5k R@1/5/10 46.20/73.32/82.85 i2t5k R@1 63.16 t2i65k R@10 47.72 rsum 442.1 | gap 0.8082 dmu2 0.6508 dSW 0.6675 W2 1.2927 paired 1.3086 lin 1.000 | geo img 0.645 | ndis@90 594 ratio 1.73 R10@500 44.14 (81s hnsw)
+[swd0.03_geo1_s0] t2i5k R@1/5/10 45.73/72.75/82.20 i2t5k R@1 62.46 t2i65k R@10 47.14 rsum 439.0 | gap 0.8256 dmu2 0.6787 dSW 0.6981 W2 1.3222 paired 1.3374 lin 1.000 | geo img 0.726 | ndis@90 640 ratio 1.86 R10@500 43.32 (82s hnsw)
+[swd0.1_geo0.3_s0] t2i5k R@1/5/10 45.35/72.38/82.15 i2t5k R@1 61.58 t2i65k R@10 46.95 rsum 437.4 | gap 0.4904 dmu2 0.2381 dSW 0.2500 W2 0.9189 paired 0.9354 lin 1.000 | geo img 0.627 | ndis@90 598 ratio 1.69 R10@500 43.71 (85s hnsw)
+[swd0.1_geo1_s0] t2i5k R@1/5/10 44.92/72.06/81.58 i2t5k R@1 61.42 t2i65k R@10 46.52 rsum 435.9 | gap 0.5973 dmu2 0.3537 dSW 0.3705 W2 1.0202 paired 1.0356 lin 1.000 | geo img 0.716 | ndis@90 636 ratio 1.85 R10@500 42.48 (83s hnsw)
+[swd0.3_geo0.3_s0] t2i5k R@1/5/10 44.87/72.40/82.08 i2t5k R@1 60.52 t2i65k R@10 46.93 rsum 435.3 | gap 0.1803 dmu2 0.0308 dSW 0.0371 W2 0.6572 paired 0.6729 lin 0.927 | geo img 0.592 | ndis@90 537 ratio 1.56 R10@500 44.27 (84s hnsw)
+[swd0.3_geo1_s0] t2i5k R@1/5/10 43.95/71.37/80.94 i2t5k R@1 60.62 t2i65k R@10 45.88 rsum 432.0 | gap 0.2689 dmu2 0.0698 dSW 0.0774 W2 0.7150 paired 0.7305 lin 0.964 | geo img 0.695 | ndis@90 602 ratio 1.75 R10@500 42.37 (85s hnsw)
+[swd1_geo0.3_s0] t2i5k R@1/5/10 44.70/72.39/81.86 i2t5k R@1 60.54 t2i65k R@10 46.88 rsum 434.2 | gap 0.0573 dmu2 0.0027 dSW 0.0082 W2 0.6058 paired 0.6214 lin 0.718 | geo img 0.567 | ndis@90 511 ratio 1.49 R10@500 44.80 (86s hnsw)
+[swd1_geo1_s0] t2i5k R@1/5/10 43.20/71.20/80.42 i2t5k R@1 58.82 t2i65k R@10 45.28 rsum 427.7 | gap 0.1127 dmu2 0.0114 dSW 0.0178 W2 0.6377 paired 0.6533 lin 0.807 | geo img 0.672 | ndis@90 580 ratio 1.67 R10@500 42.42 (86s hnsw)
+[swd3_geo0.3_s0] t2i5k R@1/5/10 44.66/72.44/81.98 i2t5k R@1 59.82 t2i65k R@10 46.68 rsum 433.9 | gap 0.0221 dmu2 0.0005 dSW 0.0051 W2 0.5514 paired 0.5668 lin 0.580 | geo img 0.549 | ndis@90 470 ratio 1.38 R10@500 44.97 (82s hnsw)
+[swd3_geo1_s0] t2i5k R@1/5/10 42.72/70.62/80.18 i2t5k R@1 57.40 t2i65k R@10 44.43 rsum 423.8 | gap 0.0674 dmu2 0.0038 dSW 0.0095 W2 0.5803 paired 0.5956 lin 0.838 | geo img 0.626 | ndis@90 536 ratio 1.59 R10@500 41.87 (82s hnsw)
+[swd10_geo0.3_s0] t2i5k R@1/5/10 44.47/72.02/81.66 i2t5k R@1 59.12 t2i65k R@10 46.52 rsum 431.5 | gap 0.0164 dmu2 0.0003 dSW 0.0034 W2 0.4281 paired 0.4432 lin 0.582 | geo img 0.521 | ndis@90 414 ratio 1.23 R10@500 45.25 (77s hnsw)
+[swd10_geo1_s0] t2i5k R@1/5/10 42.51/70.66/80.32 i2t5k R@1 57.54 t2i65k R@10 44.61 rsum 423.9 | gap 0.0380 dmu2 0.0015 dSW 0.0060 W2 0.5100 paired 0.5251 lin 0.778 | geo img 0.613 | ndis@90 478 ratio 1.44 R10@500 42.60 (80s hnsw)
+[swd30_geo0.3_s0] t2i5k R@1/5/10 42.98/70.56/80.59 i2t5k R@1 55.80 t2i65k R@10 44.90 rsum 421.2 | gap 0.0127 dmu2 0.0002 dSW 0.0016 W2 0.2674 paired 0.2810 lin 0.585 | geo img 0.470 | ndis@90 335 ratio 1.05 R10@500 44.30 (72s hnsw)
+[swd30_geo1_s0] t2i5k R@1/5/10 41.88/69.21/79.56 i2t5k R@1 54.90 t2i65k R@10 43.78 rsum 415.5 | gap 0.0241 dmu2 0.0007 dSW 0.0032 W2 0.3648 paired 0.3793 lin 0.688 | geo img 0.570 | ndis@90 388 ratio 1.20 R10@500 42.66 (72s hnsw)
+[cen1_s0] t2i5k R@1/5/10 45.58/72.93/82.38 i2t5k R@1 61.42 t2i65k R@10 47.40 rsum 438.7 | gap 0.0265 dmu2 0.0008 dSW 0.0274 W2 1.1371 paired 1.1541 lin 0.608 | geo img 0.490 | ndis@90 548 ratio 1.78 R10@500 44.51 (76s hnsw)
+[cen10_s0] t2i5k R@1/5/10 45.38/72.68/82.16 i2t5k R@1 61.12 t2i65k R@10 47.10 rsum 436.3 | gap 0.0223 dmu2 0.0006 dSW 0.0204 W2 0.9460 paired 0.9626 lin 0.552 | geo img 0.486 | ndis@90 495 ratio 1.60 R10@500 45.03 (73s hnsw)
+== step 2: selection Fri Dec  4 07:30:46 PM EST 2026
+{
+  "nce_val_r10": 84.16,
+  "selected": {
+    "SWD:best-recall": "swd0.03",
+    "SWD:gap-at-iso-recall": "swd0.03",
+    "geo:best-recall": "geo0.3",
+    "geo:gap-at-iso-recall": "geo0.3",
+    "SWD+geo:best-recall": "swd0.03_geo0.3",
+    "SWD+geo:gap-at-iso-recall": "swd0.1_geo0.3"
+  }
+}== step 3: stage B Fri Dec  4 07:30:47 PM EST 2026
+[geo0.3_s1] t2i5k R@1/5/10 46.48/73.61/82.97 i2t5k R@1 63.44 t2i65k R@10 48.32 rsum 443.6 | gap 0.9002 dmu2 0.8081 dSW 0.8215 W2 1.4153 paired 1.4307 lin 1.000 | geo img 0.643 | ndis@90 582 ratio 1.67 R10@500 44.89 (80s hnsw)
+[nce_s1] t2i5k R@1/5/10 45.99/73.09/82.78 i2t5k R@1 62.72 t2i65k R@10 47.90 rsum 441.0 | gap 0.8776 dmu2 0.7727 dSW 0.7844 W2 1.3892 paired 1.4053 lin 1.000 | geo img 0.505 | ndis@90 466 ratio 1.43 R10@500 45.81 (73s hnsw)
+[swd0.03_s1] t2i5k R@1/5/10 46.50/73.26/82.86 i2t5k R@1 62.84 t2i65k R@10 48.02 rsum 442.5 | gap 0.6250 dmu2 0.3930 dSW 0.4182 W2 1.2522 paired 1.2703 lin 1.000 | geo img 0.514 | ndis@90 498 ratio 1.55 R10@500 45.50 (75s hnsw)
+[swd0.03_geo0.3_s1] t2i5k R@1/5/10 45.80/72.86/82.42 i2t5k R@1 63.00 t2i65k R@10 47.63 rsum 440.0 | gap 0.8169 dmu2 0.6649 dSW 0.6807 W2 1.2923 paired 1.3077 lin 1.000 | geo img 0.635 | ndis@90 573 ratio 1.68 R10@500 44.22 (80s hnsw)
+[swd0.1_geo0.3_s1] t2i5k R@1/5/10 45.34/72.49/82.29 i2t5k R@1 62.60 t2i65k R@10 47.28 rsum 439.1 | gap 0.4843 dmu2 0.2322 dSW 0.2442 W2 0.9048 paired 0.9208 lin 1.000 | geo img 0.626 | ndis@90 589 ratio 1.67 R10@500 43.77 (86s hnsw)
+[geo0.3_s2] t2i5k R@1/5/10 46.51/73.56/82.86 i2t5k R@1 62.64 t2i65k R@10 48.38 rsum 442.2 | gap 0.9003 dmu2 0.8081 dSW 0.8206 W2 1.4191 paired 1.4348 lin 1.000 | geo img 0.642 | ndis@90 583 ratio 1.69 R10@500 45.06 (79s hnsw)
+[nce_s2] t2i5k R@1/5/10 46.48/73.70/83.08 i2t5k R@1 61.86 t2i65k R@10 48.58 rsum 441.7 | gap 0.8521 dmu2 0.7285 dSW 0.7412 W2 1.3878 paired 1.4052 lin 1.000 | geo img 0.506 | ndis@90 471 ratio 1.47 R10@500 46.34 (74s hnsw)
+[swd0.03_s2] t2i5k R@1/5/10 46.21/73.30/82.72 i2t5k R@1 62.08 t2i65k R@10 48.28 rsum 440.4 | gap 0.6291 dmu2 0.3976 dSW 0.4215 W2 1.2575 paired 1.2759 lin 1.000 | geo img 0.518 | ndis@90 497 ratio 1.56 R10@500 45.92 (74s hnsw)
+[swd0.03_geo0.3_s2] t2i5k R@1/5/10 46.24/73.20/82.75 i2t5k R@1 62.18 t2i65k R@10 48.15 rsum 440.8 | gap 0.8043 dmu2 0.6442 dSW 0.6592 W2 1.2910 paired 1.3071 lin 1.000 | geo img 0.645 | ndis@90 598 ratio 1.73 R10@500 44.66 (81s hnsw)
+[swd0.1_geo0.3_s2] t2i5k R@1/5/10 45.60/72.56/82.17 i2t5k R@1 61.70 t2i65k R@10 47.26 rsum 437.4 | gap 0.4859 dmu2 0.2334 dSW 0.2459 W2 0.9151 paired 0.9315 lin 1.000 | geo img 0.629 | ndis@90 588 ratio 1.69 R10@500 43.95 (87s hnsw)
+== step 4: final analysis Fri Dec  4 08:29:13 PM EST 2026
+| model | seeds | t2i_5k_R@1 | t2i_5k_R@10 | i2t_5k_R@1 | rsum_5k | t2i_65k_R@10 | centroid_gap | d_sw2_sq | linear_sep_acc | img_knn10_overlap_zs | text_ndis@90 | task_r10@500 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| zero-shot CLIP | 1 | 30.51 | 66.82 | 50.12 | 361.84 | 32.15 | 0.827 | 0.694 | 1.000 | 1.000 | 815.07 | 27.89 |
+| InfoNCE | 3 | 46.25 ± 0.25 | 82.97 ± 0.16 | 62.49 ± 0.55 | 441.77 ± 0.81 | 48.18 ± 0.36 | 0.862 ± 0.014 | 0.759 ± 0.023 | 1.000 ± 0.000 | 0.507 ± 0.003 | 469.97 ± 3.47 | 46.06 ± 0.27 |
+| InfoNCE+KL-geo(λg=0.3) | 3 | 46.47 ± 0.04 | 82.93 ± 0.07 | 63.11 ± 0.42 | 442.96 ± 0.69 | 48.27 ± 0.14 | 0.901 ± 0.001 | 0.823 ± 0.004 | 1.000 ± 0.000 | 0.642 ± 0.001 | 582.14 ± 0.82 | 44.84 ± 0.25 |
+| InfoNCE+SWD(λa=0.03) | 3 | 46.33 ± 0.15 | 82.79 ± 0.07 | 62.31 ± 0.46 | 441.40 ± 1.05 | 48.10 ± 0.16 | 0.629 ± 0.004 | 0.423 ± 0.006 | 1.000 ± 0.000 | 0.518 ± 0.003 | 498.54 ± 1.93 | 45.67 ± 0.22 |
+| InfoNCE+SWD(λa=0.03)+KL-geo(λg=0.3) | 3 | 46.08 ± 0.24 | 82.67 ± 0.23 | 62.78 ± 0.53 | 440.97 ± 1.05 | 47.83 ± 0.28 | 0.810 ± 0.006 | 0.669 ± 0.011 | 1.000 ± 0.000 | 0.642 ± 0.006 | 588.17 ± 13.59 | 44.34 ± 0.28 |
+| InfoNCE+SWD(λa=0.1)+KL-geo(λg=0.3) | 3 | 45.43 ± 0.15 | 82.20 ± 0.08 | 61.96 ± 0.56 | 438.01 ± 0.98 | 47.16 ± 0.18 | 0.487 ± 0.003 | 0.247 ± 0.003 | 1.000 ± 0.000 | 0.627 ± 0.001 | 591.60 ± 5.25 | 43.81 ± 0.12 |
+ALL DONE Fri Dec  4 08:29:15 PM EST 2026

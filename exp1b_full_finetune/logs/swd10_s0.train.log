@@ -1,0 +1,15 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 100019.95it/s]
+[swd10_s0] epoch 0 (zero-shot) val_r1=30.6600 val_r10=69.0200 val_gap=0.8250 val_dsw=0.6950
+/home/ssharma72/susmita/ProjectDL/exp1b_full_finetune/../exp1_gap_regularisation/train.py:133: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  scaler.step(opt); scaler.update(); sched.step()
+[swd10_s0] ep 1 nce=0.9242 align=0.1325 geo=0.0000 bgap=0.259 | val R@1=37.52 R@10=76.34 gap=0.1277 dSW=0.0316 * (21s)
+[swd10_s0] ep 2 nce=0.6071 align=0.0326 geo=0.0000 bgap=0.122 | val R@1=39.50 R@10=78.64 gap=0.0981 dSW=0.0189 * (21s)
+[swd10_s0] ep 3 nce=0.5013 align=0.0215 geo=0.0000 bgap=0.099 | val R@1=40.88 R@10=79.70 gap=0.0741 dSW=0.0115 * (21s)
+[swd10_s0] ep 4 nce=0.4338 align=0.0151 geo=0.0000 bgap=0.082 | val R@1=41.32 R@10=80.98 gap=0.0610 dSW=0.0079 * (21s)
+[swd10_s0] ep 5 nce=0.3955 align=0.0116 geo=0.0000 bgap=0.067 | val R@1=42.60 R@10=81.80 gap=0.0472 dSW=0.0061 * (21s)
+[swd10_s0] ep 6 nce=0.3538 align=0.0099 geo=0.0000 bgap=0.058 | val R@1=43.18 R@10=81.86 gap=0.0410 dSW=0.0050 * (21s)
+[swd10_s0] ep 7 nce=0.3210 align=0.0089 geo=0.0000 bgap=0.051 | val R@1=43.62 R@10=82.42 gap=0.0342 dSW=0.0045 * (21s)
+[swd10_s0] ep 8 nce=0.2982 align=0.0082 geo=0.0000 bgap=0.045 | val R@1=44.04 R@10=82.54 gap=0.0245 dSW=0.0037 * (22s)
+[swd10_s0] ep 9 nce=0.2818 align=0.0078 geo=0.0000 bgap=0.040 | val R@1=43.98 R@10=82.62 gap=0.0202 dSW=0.0035 * (21s)
+[swd10_s0] ep 10 nce=0.2770 align=0.0076 geo=0.0000 bgap=0.038 | val R@1=43.92 R@10=82.40 gap=0.0179 dSW=0.0034  (21s)

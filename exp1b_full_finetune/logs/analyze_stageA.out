@@ -1,0 +1,21 @@
+{
+  "nce_val_r10": 84.16,
+  "selected": {
+    "SWD:best-recall": "swd0.03",
+    "SWD:gap-at-iso-recall": "swd0.03",
+    "geo:best-recall": "geo0.3",
+    "geo:gap-at-iso-recall": "geo0.3",
+    "SWD+geo:best-recall": "swd0.03_geo0.3",
+    "SWD+geo:gap-at-iso-recall": "swd0.1_geo0.3"
+  }
+}
+relaxation chain holds on test embeddings for 29/29 runs
+| model | seeds | t2i_5k_R@1 | t2i_5k_R@10 | i2t_5k_R@1 | rsum_5k | t2i_65k_R@10 | centroid_gap | d_sw2_sq | linear_sep_acc | img_knn10_overlap_zs | text_ndis@90 | task_r10@500 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| zero-shot CLIP | 1 | 30.51 | 66.82 | 50.12 | 361.84 | 32.15 | 0.827 | 0.694 | 1.000 | 1.000 | 815.07 | 27.89 |
+| InfoNCE | 1 | 46.28 | 83.04 | 62.88 | 442.63 | 48.05 | 0.856 | 0.751 | 1.000 | 0.511 | 472.67 | 46.03 |
+| InfoNCE+KL-geo(λg=0.3) | 1 | 46.43 | 82.97 | 63.24 | 443.02 | 48.10 | 0.902 | 0.827 | 1.000 | 0.642 | 581.39 | 44.58 |
+| InfoNCE+SWD(λa=0.03) | 1 | 46.28 | 82.78 | 62.00 | 441.32 | 47.99 | 0.634 | 0.429 | 1.000 | 0.521 | 500.66 | 45.59 |
+| InfoNCE+SWD(λa=0.03)+KL-geo(λg=0.3) | 1 | 46.20 | 82.85 | 63.16 | 442.10 | 47.72 | 0.808 | 0.668 | 1.000 | 0.645 | 593.75 | 44.14 |
+| InfoNCE+SWD(λa=0.1)+KL-geo(λg=0.3) | 1 | 45.35 | 82.15 | 61.58 | 437.44 | 46.95 | 0.490 | 0.250 | 1.000 | 0.627 | 597.62 | 43.71 |
+

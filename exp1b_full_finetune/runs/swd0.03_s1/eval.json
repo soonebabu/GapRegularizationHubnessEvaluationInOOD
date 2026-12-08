@@ -1,0 +1,241 @@
+{
+  "retrieval": {
+    "t2i_5k_R@1": 46.504,
+    "i2t_5k_R@1": 62.839999999999996,
+    "t2i_65k_R@1": 19.747999999999998,
+    "t2i_5k_R@5": 73.256,
+    "i2t_5k_R@5": 85.28,
+    "t2i_65k_R@5": 38.592,
+    "t2i_5k_R@10": 82.864,
+    "i2t_5k_R@10": 91.74,
+    "t2i_65k_R@10": 48.016,
+    "rsum_5k": 442.484
+  },
+  "gap": {
+    "centroid_gap": 0.6249979734420776,
+    "dmu_sq": 0.39297327399253845,
+    "d_sw2_sq": 0.4181758165359497,
+    "w2_sq_exact": 1.252219352030754,
+    "paired_sq": 1.2703226804733276,
+    "ot_plan_equals_gt_pair": 0.5054,
+    "paired_cos": 0.36483868956565857,
+    "linear_sep_acc": 1.0,
+    "img_norm_of_mean": 0.6093222498893738,
+    "txt_norm_of_mean": 0.5090181827545166
+  },
+  "geometry": {
+    "img_knn10_overlap_zs": 0.51444,
+    "txt_knn10_overlap_zs": 0.5932200000000001
+  },
+  "hnsw": {
+    "build_s": 10.12767744064331,
+    "text": [
+      {
+        "efSearch": 10,
+        "ndis": 335.73896,
+        "ms_per_query": 0.016738575622439383,
+        "ann_recall10": 0.7827360000000001,
+        "task_r10": 42.536
+      },
+      {
+        "efSearch": 16,
+        "ndis": 415.32256,
+        "ms_per_query": 0.021607409678399563,
+        "ann_recall10": 0.8573160000000001,
+        "task_r10": 44.492
+      },
+      {
+        "efSearch": 24,
+        "ndis": 513.77304,
+        "ms_per_query": 0.02792543523013592,
+        "ann_recall10": 0.907308,
+        "task_r10": 45.664
+      },
+      {
+        "efSearch": 32,
+        "ndis": 606.653,
+        "ms_per_query": 0.03384649831801653,
+        "ann_recall10": 0.9341640000000001,
+        "task_r10": 46.364
+      },
+      {
+        "efSearch": 48,
+        "ndis": 778.99028,
+        "ms_per_query": 0.04508258383721113,
+        "ann_recall10": 0.96182,
+        "task_r10": 47.08
+      },
+      {
+        "efSearch": 64,
+        "ndis": 937.5586,
+        "ms_per_query": 0.05581714514642954,
+        "ann_recall10": 0.974516,
+        "task_r10": 47.392
+      },
+      {
+        "efSearch": 96,
+        "ndis": 1226.07828,
+        "ms_per_query": 0.07449390523135663,
+        "ann_recall10": 0.9858760000000001,
+        "task_r10": 47.620000000000005
+      },
+      {
+        "efSearch": 128,
+        "ndis": 1487.81444,
+        "ms_per_query": 0.09349127940833568,
+        "ann_recall10": 0.9908440000000001,
+        "task_r10": 47.764
+      },
+      {
+        "efSearch": 192,
+        "ndis": 1959.43316,
+        "ms_per_query": 0.1294747944921255,
+        "ann_recall10": 0.994944,
+        "task_r10": 47.843999999999994
+      },
+      {
+        "efSearch": 256,
+        "ndis": 2387.66124,
+        "ms_per_query": 0.16571322351694107,
+        "ann_recall10": 0.9967239999999999,
+        "task_r10": 47.912
+      },
+      {
+        "efSearch": 384,
+        "ndis": 3164.68652,
+        "ms_per_query": 0.24017344184219838,
+        "ann_recall10": 0.9982479999999999,
+        "task_r10": 47.952
+      },
+      {
+        "efSearch": 512,
+        "ndis": 3877.98356,
+        "ms_per_query": 0.32130027320235965,
+        "ann_recall10": 0.9987560000000001,
+        "task_r10": 47.980000000000004
+      },
+      {
+        "efSearch": 768,
+        "ndis": 5200.02012,
+        "ms_per_query": 0.5050580113753677,
+        "ann_recall10": 0.99922,
+        "task_r10": 47.988
+      },
+      {
+        "efSearch": 1024,
+        "ndis": 6447.791,
+        "ms_per_query": 0.7159024014696479,
+        "ann_recall10": 0.999404,
+        "task_r10": 47.996
+      }
+    ],
+    "control": [
+      {
+        "efSearch": 10,
+        "ndis": 320.329,
+        "ms_per_query": 0.019338502548635006,
+        "ann_recall10": 0.9160000000000001,
+        "task_r10": null
+      },
+      {
+        "efSearch": 16,
+        "ndis": 398.149,
+        "ms_per_query": 0.025419369339942932,
+        "ann_recall10": 0.9585,
+        "task_r10": null
+      },
+      {
+        "efSearch": 24,
+        "ndis": 493.496,
+        "ms_per_query": 0.03362978156656027,
+        "ann_recall10": 0.9809,
+        "task_r10": null
+      },
+      {
+        "efSearch": 32,
+        "ndis": 580.014,
+        "ms_per_query": 0.04117888491600752,
+        "ann_recall10": 0.9894000000000001,
+        "task_r10": null
+      },
+      {
+        "efSearch": 48,
+        "ndis": 735.681,
+        "ms_per_query": 0.05536256171762943,
+        "ann_recall10": 0.9954,
+        "task_r10": null
+      },
+      {
+        "efSearch": 64,
+        "ndis": 877.56,
+        "ms_per_query": 0.06902550347149372,
+        "ann_recall10": 0.9975,
+        "task_r10": null
+      },
+      {
+        "efSearch": 96,
+        "ndis": 1129.586,
+        "ms_per_query": 0.09570470545440912,
+        "ann_recall10": 0.9989000000000001,
+        "task_r10": null
+      },
+      {
+        "efSearch": 128,
+        "ndis": 1355.483,
+        "ms_per_query": 0.12152574211359024,
+        "ann_recall10": 0.9993,
+        "task_r10": null
+      },
+      {
+        "efSearch": 192,
+        "ndis": 1759.487,
+        "ms_per_query": 0.1681887861341238,
+        "ann_recall10": 0.9994,
+        "task_r10": null
+      },
+      {
+        "efSearch": 256,
+        "ndis": 2121.114,
+        "ms_per_query": 0.2145119272172451,
+        "ann_recall10": 0.9995,
+        "task_r10": null
+      },
+      {
+        "efSearch": 384,
+        "ndis": 2765.123,
+        "ms_per_query": 0.3030509138479829,
+        "ann_recall10": 0.9997999999999999,
+        "task_r10": null
+      },
+      {
+        "efSearch": 512,
+        "ndis": 3350.13,
+        "ms_per_query": 0.3950599115341902,
+        "ann_recall10": 0.9997999999999999,
+        "task_r10": null
+      },
+      {
+        "efSearch": 768,
+        "ndis": 4423.379,
+        "ms_per_query": 0.5932397488504648,
+        "ann_recall10": 1.0,
+        "task_r10": null
+      },
+      {
+        "efSearch": 1024,
+        "ndis": 5415.394,
+        "ms_per_query": 0.805451687425375,
+        "ann_recall10": 1.0,
+        "task_r10": null
+      }
+    ],
+    "text_ndis@90": 498.0420859265977,
+    "text_ndis@95": 700.0364206804431,
+    "ctrl_ndis@90": 320.329,
+    "ctrl_ndis@95": 381.2025130365995,
+    "cost_ratio@90": 1.5547830072412978,
+    "task_r10@300": NaN,
+    "task_r10@500": 45.50003936842157,
+    "task_r10@1000": 47.441343736967966
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "swd1_geo1",
+  "seed": 0,
+  "align": "swd",
+  "lambda_align": 1.0,
+  "lambda_geo": 1.0,
+  "tau": 0.05,
+  "n_dirs": 256,
+  "epochs": 10,
+  "bs": 256,
+  "lr": 0.0002,
+  "weight_decay": 0.05,
+  "warmup_frac": 0.05,
+  "workers": 12,
+  "data_dir": "/home/ssharma72/susmita/coco_qagp/data",
+  "runs_dir": "runs"
+}

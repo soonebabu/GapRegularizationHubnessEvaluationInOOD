@@ -1,0 +1,15 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 76093.22it/s]
+[swd30_s0] epoch 0 (zero-shot) val_r1=30.6600 val_r10=69.0200 val_gap=0.8250 val_dsw=0.6950
+/home/ssharma72/susmita/ProjectDL/coco_exp1/train.py:133: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  scaler.step(opt); scaler.update(); sched.step()
+[swd30_s0] ep 1 nce=1.1538 align=0.1703 geo=0.0000 bgap=0.294 | val R@1=32.50 R@10=70.56 gap=0.0771 dSW=0.0179 * (18s)
+[swd30_s0] ep 2 nce=0.8557 align=0.0280 geo=0.0000 bgap=0.098 | val R@1=35.14 R@10=74.58 gap=0.0719 dSW=0.0161 * (18s)
+[swd30_s0] ep 3 nce=0.7380 align=0.0249 geo=0.0000 bgap=0.089 | val R@1=36.46 R@10=76.40 gap=0.0645 dSW=0.0138 * (18s)
+[swd30_s0] ep 4 nce=0.6688 align=0.0225 geo=0.0000 bgap=0.083 | val R@1=37.12 R@10=76.50 gap=0.0570 dSW=0.0122 * (18s)
+[swd30_s0] ep 5 nce=0.6315 align=0.0203 geo=0.0000 bgap=0.077 | val R@1=37.18 R@10=77.04 gap=0.0502 dSW=0.0103 * (18s)
+[swd30_s0] ep 6 nce=0.6004 align=0.0178 geo=0.0000 bgap=0.070 | val R@1=37.54 R@10=77.24 gap=0.0428 dSW=0.0087 * (18s)
+[swd30_s0] ep 7 nce=0.5826 align=0.0156 geo=0.0000 bgap=0.064 | val R@1=37.70 R@10=77.38 gap=0.0394 dSW=0.0076 * (18s)
+[swd30_s0] ep 8 nce=0.5746 align=0.0137 geo=0.0000 bgap=0.057 | val R@1=38.00 R@10=77.32 gap=0.0295 dSW=0.0064  (18s)
+[swd30_s0] ep 9 nce=0.5627 align=0.0125 geo=0.0000 bgap=0.052 | val R@1=37.70 R@10=77.42 gap=0.0258 dSW=0.0060 * (18s)
+[swd30_s0] ep 10 nce=0.5600 align=0.0122 geo=0.0000 bgap=0.050 | val R@1=37.96 R@10=77.42 gap=0.0243 dSW=0.0059  (18s)

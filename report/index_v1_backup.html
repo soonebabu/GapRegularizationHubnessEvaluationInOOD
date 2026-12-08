@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ProjectDL: Experiments 1 and 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: clinical research report, conclusion first, every number from the result files.
+   IDEA: architect's monograph sheet: wide margins, one exact drawing per experiment, concrete planes for tables.
+   PICTURE: Exp 1 gap-vs-recall scatter (inline SVG); Exp 2 HNSW recall-vs-cost curves.
+   COLOUR and TYPE: white / black / concrete #d8d8d4, safety yellow only on the headline gain; Hanken Grotesk.
+   LAYOUT: verdict + 4 key figures, Exp 1 (chart, table, reading), Exp 2 (method, tables, figures), caveats, files. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#111,#ededea);--mute:light-dark(#5a5a58,#a5a5a0);--line:light-dark(#e2e2de,#34342f);--plane:light-dark(#efefec,#252523);--con:light-dark(#d8d8d4,#3a3a36);--hi:#ffe600}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,4.4vw,50px);line-height:1.05;font-weight:600;margin:0 0 14px;text-wrap:balance;max-width:22ch}
+h2{font-size:28px;line-height:1.15;font-weight:600;margin:0 0 10px;text-wrap:balance}
+h3{font-size:18px;margin:30px 0 8px;font-weight:600}
+p{max-width:70ch;margin:0 0 12px}.mute{color:var(--mute)}.small{font-size:14px}
+.lede{font-size:18px;max-width:64ch}
+nav{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin-top:18px}nav a{color:var(--ink)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:2px;margin-top:28px;background:var(--line)}
+.kpi{background:var(--plane);padding:18px 18px 16px}.kpi b{display:block;font-size:clamp(28px,3.4vw,40px);line-height:1.05;font-weight:600;white-space:nowrap}
+.kpi span{font-size:14px;color:var(--mute)}.kpi.hi{background:var(--hi);color:#111}.kpi.hi span{color:#333}
+.grid2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
+@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.plane{background:var(--plane)}
+.fig{position:relative;min-height:360px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mute);margin-top:8px}.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:6px 0 4px}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+th{font-weight:600;font-size:13px;color:var(--mute);border-bottom:1.5px solid var(--ink)}
+tr.best td{font-weight:600}tr.best td:first-child{box-shadow:inset 4px 0 0 var(--hi)}
+img{max-width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line)}
+figure{margin:18px 0 6px}figcaption{font-size:14px;color:var(--mute);margin-top:6px;max-width:70ch}
+ul{padding-left:20px;max-width:72ch}li{margin:5px 0}code{font-size:14px;overflow-wrap:anywhere}
+.tag{display:inline-block;font-size:13px;padding:1px 8px;border:1px solid var(--ink);border-radius:2px;margin-right:6px}
+html{scroll-padding-top:20px}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 7px}}
+</style></head><body>
+
+<header class="band"><div class="wrap">
+<p class="mute small">ProjectDL · CLIP ViT-B/32 + LoRA on MS-COCO · text→image search over 65K images · 4 Dec 2026</p>
+<h1>Hub correction, not gap closing, lifts cross-modal recall</h1>
+<p class="lede">Experiment 1: a correctly scaled sliced-Wasserstein loss closes the modality gap, but every regularised model retrieves worse than plain InfoNCE. Experiment 2: InfoNCE embeddings are still hub-dominated. A training-free hub correction, plus a small query-aware projection through real training pairs (QAGP-Q), raises recall by 2.8 points and makes HNSW search cheaper.</p>
+<div class="kpis">
+ <div class="kpi"><b>0.88 → 0.02</b><span>Exp 1: modality gap closed by scaled SWD (λa = 10)</span></div>
+ <div class="kpi"><b>−0.25 to −0.65</b><span>Exp 1: test R@10 of every regulariser vs InfoNCE (all p &lt; 0.001)</span></div>
+ <div class="kpi hi"><b>47.11 → 49.89</b><span>Exp 2: R@10 on 65K, InfoNCE → InfoNCE + QAGP-Q (+2.77, p &lt; 0.001)</span></div>
+ <div class="kpi"><b>478 → 441</b><span>Exp 2: HNSW distance computations to 90% ANN recall</span></div>
+</div>
+<nav class="scroll"><a href="#exp1">Experiment 1</a><a href="#exp2">Experiment 2</a><a href="#hubs">Useful vs harmful hubs</a><a href="#hnsw">HNSW cost</a><a href="#ablations">Ablations</a><a href="#caveats">Caveats</a><a href="#files">Code and files</a></nav>
+</div></header>
+
+<section class="band plane" id="exp1"><div class="wrap">
+<h2>Experiment 1. Closing the gap costs recall</h2>
+<p>Loss: <code>InfoNCE + λa·d·SW₂²(I,T) + λg·½ΣKL(P_zero-shot ‖ P)</code>. The earlier code used unscaled SW₂², about 500× too small, so its SWD did nothing. With the factor d, SWD equals the centroid loss for a pure translation and upper-bounds it in general: ‖Δμ‖² ≤ d·SW₂² ≤ W₂² ≤ E‖x−y‖², which holds on the test embeddings of all 37 runs. 28 trained settings on seed 0; validation chose one per family; 3 seeds each.</p>
+<div class="grid2">
+ <div><div class="fig" id="f1"><svg role="img" aria-label="Modality gap versus test R@10 for 28 seed-0 models"></svg></div>
+  <div class="legend" id="lg1"></div>
+  <p class="small mute">Seed 0, test, 65K index. Zero-shot CLIP (gap 0.83, R@10 32.15) is off the chart. Hover a point for its setting.</p></div>
+ <div>
+  <div class="scroll"><table>
+   <thead><tr><th>Model (chosen on validation)</th><th>R@10 65K</th><th>R@1 5K</th><th>Gap</th><th>ndis@90</th></tr></thead>
+   <tbody>
+    <tr><td>Zero-shot CLIP</td><td>32.15</td><td>30.51</td><td>0.827</td><td>815</td></tr>
+    <tr class="best"><td>InfoNCE</td><td>47.12 ± 0.12</td><td>45.14 ± 0.13</td><td>0.883</td><td>478</td></tr>
+    <tr><td>+ SWD (λa 0.03)</td><td>46.87 ± 0.05</td><td>45.04 ± 0.06</td><td>0.785</td><td>500</td></tr>
+    <tr><td>+ KL-geo (λg 0.3)</td><td>46.53 ± 0.09</td><td>44.57 ± 0.29</td><td>0.893</td><td>593</td></tr>
+    <tr><td>+ SWD + KL-geo</td><td>46.47 ± 0.01</td><td>44.59 ± 0.11</td><td>0.863</td><td>604</td></tr>
+   </tbody></table></div>
+  <p class="small mute">Mean ± std over 3 seeds. Paired cluster bootstrap vs InfoNCE (65K R@10): SWD −0.25 [−0.40, −0.10], KL-geo −0.58 [−0.82, −0.35], both −0.65 [−0.90, −0.40].</p>
+  <h3>Reading</h3>
+  <ul><li>SWD is now a strong gap closer: λa = 0.3 removes about 80% of the gap.</li>
+   <li>Recall falls steadily as the gap shrinks, so validation picks the weakest setting.</li>
+   <li>KL-geometry keeps zero-shot neighbourhoods (kNN overlap 0.54 → 0.68) but lowers recall and makes HNSW search slower.</li></ul>
+ </div>
+</div>
+</div></section>
+
+<section class="band" id="exp2"><div class="wrap">
+<h2>Experiment 2. Hubness limits recall, and it can be removed</h2>
+<p>Everything is post hoc on Experiment 1's checkpoints, with no retraining. The reference bank is the 200K captions of the 40K training images; none describes an image in the test or validation index. Every hyperparameter was chosen on the validation index (17.3K images, 5K captions) before the test set was read.</p>
+<div class="grid2">
+ <div>
+  <h3>1. Hubness of the uncorrected embeddings</h3>
+  <div class="scroll"><table>
+   <thead><tr><th>Model (k = 10)</th><th>skew N10</th><th>anti-hubs</th><th>top-1% share</th><th>max N10</th></tr></thead>
+   <tbody>
+    <tr><td>Zero-shot CLIP</td><td>7.46</td><td>41.5%</td><td>17.8%</td><td>229</td></tr>
+    <tr><td>InfoNCE</td><td>3.24</td><td>20.3%</td><td>7.4%</td><td>110</td></tr>
+    <tr><td>InfoNCE + SWD</td><td>3.35</td><td>20.7%</td><td>7.6%</td><td>120</td></tr>
+    <tr><td>InfoNCE + KL-geo</td><td>3.66</td><td>21.6%</td><td>7.8%</td><td>131</td></tr>
+    <tr><td>InfoNCE + SWD + KL-geo</td><td>3.48</td><td>21.7%</td><td>7.8%</td><td>122</td></tr>
+   </tbody></table></div>
+  <p class="small mute">N10(x) = number of the 25K test captions whose exact top-10 contains image x. Fine-tuning halves hubness but leaves it, and both Experiment 1 regularisers make it slightly worse. For InfoNCE, 19% of failed queries have a harmful hub in their top-10.</p>
+ </div>
+ <div>
+  <h3>2. Methods compared</h3>
+  <ul class="small">
+   <li><span class="tag">CSLS</span> s = q·x − β·r<sub>k</sub>(x), with r = mean similarity of x to its k nearest bank captions.</li>
+   <li><span class="tag">IS</span> inverted softmax: s = q·x − τ·log Σ<sub>c</sub> exp(c·x/τ), one step of entropic OT.</li>
+   <li><span class="tag">QB-Norm</span> IS applied only when the query's raw top-1 is a bank-activated image.</li>
+   <li><span class="tag">QAGP-H</span> index-side projection x′ = (1−γ)x + γ·h(x) toward the captions that retrieve x, plus CSLS.</li>
+   <li><span class="tag">QAGP-Q</span> query-side projection q′ = (1−γ)q + γ·Σ<sub>j</sub> w<sub>j</sub>v<sub>j</sub> over the query's K nearest bank captions, where v<sub>j</sub> is each caption's paired training image, with an IS index. A small step across the gap along the query's own real pairs, instead of a global shift. Chosen: K = 10, γ = 0.08, τ = 0.015.</li>
+  </ul>
+  <p class="small mute">All five are a single inner product except QB-Norm, so they run in an ordinary HNSW index.</p>
+ </div>
+</div>
+
+<h3>3. Test results, InfoNCE (65K index, 3 seeds)</h3>
+<div class="scroll"><table>
+<thead><tr><th>Method</th><th>R@1</th><th>R@10</th><th>R@10 (5K)</th><th>skew N10</th><th>irrelevant top-10 slots</th><th>Δ R@10 vs InfoNCE [95% CI]</th></tr></thead>
+<tbody>
+<tr><td>InfoNCE only</td><td>19.13</td><td>47.11 ± 0.09</td><td>81.73</td><td>3.24</td><td>41.10%</td><td>–</td></tr>
+<tr><td>+ CSLS</td><td>21.35</td><td>49.52 ± 0.04</td><td>82.69</td><td>1.58</td><td>42.47%</td><td>+2.41 [2.04, 2.79]</td></tr>
+<tr><td>+ IS</td><td>21.34</td><td>49.49 ± 0.12</td><td>82.82</td><td>1.35</td><td>42.18%</td><td>+2.38 [2.00, 2.77]</td></tr>
+<tr><td>+ QB-Norm</td><td>21.31</td><td>49.32 ± 0.16</td><td>82.82</td><td>1.34</td><td>42.07%</td><td>+2.20 [1.84, 2.57]</td></tr>
+<tr><td>+ QAGP-H</td><td>21.37</td><td>49.48 ± 0.08</td><td>82.57</td><td>2.10</td><td>41.69%</td><td>+2.36 [1.99, 2.75]</td></tr>
+<tr class="best"><td>+ QAGP-Q (selected)</td><td>21.50</td><td>49.89 ± 0.03</td><td>83.11</td><td>1.41</td><td>40.73%</td><td>+2.77 [2.38, 3.17]</td></tr>
+</tbody></table></div>
+<p class="small mute">All p &lt; 0.001 (paired cluster bootstrap, 10,000 resamples of the 5K test images, seed-averaged hits). QAGP-Q vs IS: +0.39 [0.22, 0.57], p &lt; 0.001; vs CSLS: +0.36 [0.11, 0.62], p = 0.005. Validation chose QAGP-Q for all five model families. QAGP-Q is the only method that also lowers the share of category-irrelevant results.</p>
+<figure><img src="fig/fig_recall.png" alt="Bar chart of test R@10 for five models and six methods" loading="lazy" width="1600" height="880"><figcaption>Every fine-tuned model gains 2.2–3.3 points from hub correction and zero-shot CLIP gains 7.5–8.9; QAGP-Q is the highest bar in each group. After correction, the Experiment 1 regularisers are within 0.10–0.15 R@10 of InfoNCE + QAGP-Q (p = 0.17–0.28), compared with 0.24–0.65 behind before correction.</figcaption></figure>
+</div></section>
+
+<section class="band plane" id="hubs"><div class="wrap grid2">
+ <div><h2>Harmful hubs fall, useful hubs keep their share</h2>
+ <p>Hubs are the top 1% of images by raw N10 (650 images). A hub is harmful if more than half its top-10 appearances are category-irrelevant (COCO category Jaccard &lt; 0.5 with the query's image). The labels are used only for this diagnosis, never by a method.</p>
+ <div class="scroll"><table>
+  <thead><tr><th>InfoNCE</th><th>N10 harmful hubs</th><th>N10 useful hubs</th><th>useful share of hub slots</th></tr></thead>
+  <tbody><tr><td>raw (158 harmful / 492 useful)</td><td>4,284</td><td>14,301</td><td>72.4%</td></tr>
+  <tr><td>+ CSLS</td><td>1,436 (−66%)</td><td>4,894 (−66%)</td><td>75.0%</td></tr>
+  <tr><td>+ IS</td><td>1,114 (−74%)</td><td>3,953 (−72%)</td><td>75.7%</td></tr>
+  <tr class="best"><td>+ QAGP-Q</td><td>1,053 (−75%)</td><td>3,702 (−74%)</td><td>75.2%</td></tr></tbody></table></div>
+ <p class="small mute">Useful hubs also lose appearances, only proportionally fewer. The methods manage useful hubs by ratio, not by protecting them in absolute terms. An explicit label-free protection term (ablation D) added nothing measurable.</p></div>
+ <figure><img src="fig/fig_hub_fate.png" alt="Bars of harmful and useful hub appearances per method" loading="lazy" width="1280" height="720"><figcaption>Summed top-10 appearances of the raw model's hubs under each method, InfoNCE, mean of 3 seeds.</figcaption></figure>
+</div></section>
+
+<section class="band" id="hnsw"><div class="wrap grid2">
+ <div><h2>Cheaper HNSW search at higher recall</h2>
+ <div class="scroll"><table>
+  <thead><tr><th>InfoNCE, 65K</th><th>exact R@10</th><th>ndis@90</th><th>R@10 at 500 ndis</th><th>at 1000 ndis</th></tr></thead>
+  <tbody><tr><td>raw</td><td>47.11</td><td>478</td><td>45.24</td><td>46.61</td></tr>
+  <tr><td>CSLS</td><td>49.52</td><td>520</td><td>47.14</td><td>48.92</td></tr>
+  <tr><td>IS</td><td>49.49</td><td>515</td><td>47.17</td><td>48.87</td></tr>
+  <tr><td>QAGP-H</td><td>49.48</td><td>480</td><td>47.28</td><td>48.91</td></tr>
+  <tr class="best"><td>QAGP-Q</td><td>49.89</td><td>441</td><td>47.65</td><td>49.30</td></tr></tbody></table></div>
+ <p class="small mute">faiss IndexHNSWFlat, inner product, M = 32, efConstruction 200, 1 thread, efSearch 10–1024. Corrected methods index 513-d vectors [x′, −bias] with queries [q′, 1]. ANN recall at efSearch 1024 is 1.00 for every method. Mean of 3 seeds.</p>
+ <p>Plain hub penalties make the graph about 8% more expensive to search. QAGP-Q makes it 8% cheaper than raw, probably because the projected query lands closer to the image side of the gap, where the graph was built. This was not tested directly.</p></div>
+ <figure><img src="fig/fig_hnsw.png" alt="Recall versus distance computations for five methods" loading="lazy" width="1280" height="800"><figcaption>Each curve is one efSearch sweep; up and to the left is better. Dotted lines mark the 300, 500 and 1000 budgets.</figcaption></figure>
+</div></section>
+
+<section class="band plane" id="ablations"><div class="wrap grid2">
+ <div><h2>Which geometric moves help</h2>
+ <p>Validation only, InfoNCE seeds 0–2, best setting of each variant. The reference is IS (+2.15 over raw).</p>
+ <ul class="small">
+  <li><b>Global centering of both modalities</b>: −3.21 alone, +0.22 with IS. The gap carries signal.</li>
+  <li><b>Local query projection + IS</b> (became QAGP-Q): +2.73, the best. Steps of γ ≥ 0.2 lose recall.</li>
+  <li>Zero-shot geometry kept at inference (+2.59), Sinkhorn balancing (+2.52), useful-hub protection (+2.45): within 0.45 of IS.</li>
+  <li>Centred caption profile on the index side: +1.99, below IS.</li></ul></div>
+ <figure><img src="fig/fig_ablations.png" alt="Horizontal bars of validation R@10 change per ablation" loading="lazy" width="1600" height="760"><figcaption>Change in validation R@10 vs raw InfoNCE, mean ± std over 3 seeds.</figcaption></figure>
+</div></section>
+
+<section class="band" id="caveats"><div class="wrap">
+<h2>Caveats</h2>
+<ul><li>One encoder (CLIP ViT-B/32) and one dataset (MS-COCO). Generality is untested.</li>
+<li>QAGP-Q needs the 200K training captions and their 40K paired images at query time: one extra bank top-K per query (a 200K × 512 product, or a small ANN index).</li>
+<li>Its gain over the plain hub correction is modest: +0.39 R@10, significant, but about a sixth of the total gain. Most of the improvement comes from removing hubs.</li>
+<li>The validation index (17.3K images) is smaller than the 65K test index. QAGP-Q ranked first on both. The order of the plain corrections (CSLS, IS, QAGP-H), which are within 0.1 of each other, did not carry over exactly.</li>
+<li>Useful hubs lose about as many appearances as harmful ones. "Managed" here means their share of hub slots rises from 72% to 75%.</li></ul>
+</div></section>
+
+<section class="band plane" id="files"><div class="wrap">
+<h2>Code and files</h2>
+<p><code>ProjectDL/exp1_gap_regularisation/</code>: training and evaluation, <code>THEORY.md</code> (relaxation-chain proof), <code>results/final.md</code>, LoRA checkpoints in <code>runs/</code>.<br>
+<code>ProjectDL/exp2_hubness/</code>: <code>run_exp2.sh</code> runs encoding, validation tuning, test, HNSW, ablations and analysis (about 25 minutes on one RTX 5090). Tables are in <code>results/results.md</code>, the bootstrap in <code>results/bootstrap.json</code>, per-query hits in <code>results/hits/</code>. Eight unit tests are in <code>test_hub.py</code>.</p>
+</div></section>
+
+<script>{
+const D=[["cen10","centroid",0.023,43.98],["cen1","centroid",0.043,44.45],["geo0.3","geo",0.894,46.59],["geo1","geo",0.886,45.44],["geo3","geo",0.875,43.73],["nce","InfoNCE",0.885,47.06],["swd0.01","SWD",0.858,46.9],["swd0.03_geo0.3","SWD+geo",0.863,46.48],["swd0.03_geo1","SWD+geo",0.864,45.4],["swd0.03","SWD",0.792,46.84],["swd0.1_geo0.3","SWD+geo",0.784,46.03],["swd0.1_geo1","SWD+geo",0.815,45.3],["swd0.1","SWD",0.506,45.99],["swd0.3_geo0.3","SWD+geo",0.425,44.43],["swd0.3_geo1","SWD+geo",0.6,43.74],["swd0.3","SWD",0.186,44.58],["swd10_geo0.3","SWD+geo",0.021,42.71],["swd10_geo1","SWD+geo",0.031,41.4],["swd10","SWD",0.024,42.57],["swd1_geo0.3","SWD+geo",0.087,43.54],["swd1_geo1","SWD+geo",0.159,42.1],["swd1","SWD",0.05,44.2],["swd30_geo0.3","SWD+geo",0.011,41.02],["swd30_geo1","SWD+geo",0.029,40.7],["swd30","SWD",0.017,39.84],["swd3_geo0.3","SWD+geo",0.029,43.37],["swd3_geo1","SWD+geo",0.055,42.02],["swd3","SWD",0.023,43.82]];
+const C={"InfoNCE":"var(--ink)","SWD":"#257de0","SWD+geo":"#f47230","geo":"#00b894","centroid":"#8a8a8a"};
+const L={"InfoNCE":"InfoNCE","SWD":"+ SWD","SWD+geo":"+ SWD + KL-geo","geo":"+ KL-geo","centroid":"+ centroid"};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById('lg1').innerHTML=Object.keys(C).map(k=>`<span><i style="background:${C[k]}"></i>${L[k]}</span>`).join('');
+const s=document.querySelector('#f1 svg');
+const draw=()=>{const W=s.clientWidth,H=s.clientHeight,m={l:46,r:14,t:14,b:40},small=W<520;
+ const x=v=>m.l+(v/0.92)*(W-m.l-m.r),y=v=>m.t+(48-v)/(48-39.5)*(H-m.t-m.b);
+ let g='';for(let v=40;v<=48;v+=2)g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${m.l-8}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="var(--mute)">${v}</text>`;
+ for(let v=0;v<=0.9;v+=small?0.3:0.1){const X=x(v);g+=`<text x="${X}" y="${H-m.b+18}" text-anchor="middle" font-size="12" fill="var(--mute)">${v.toFixed(1)}</text>`}
+ g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(47.06)}" y2="${y(47.06)}" stroke="var(--ink)" stroke-dasharray="3 4" opacity=".5"/>`;
+ g+=`<text x="${W-m.r}" y="${y(47.06)-6}" text-anchor="end" font-size="12" fill="var(--mute)">InfoNCE 47.06</text>`;
+ g+=`<text x="${(W+m.l)/2}" y="${H-4}" text-anchor="middle" font-size="12.5" fill="var(--mute)">modality gap ‖μI − μT‖ (test)</text>`;
+ g+=`<text transform="translate(12 ${(H-m.b+m.t)/2}) rotate(-90)" text-anchor="middle" font-size="12.5" fill="var(--mute)">t2i R@10, 65K (%)</text>`;
+ g+=D.map(d=>`<circle cx="${x(d[2])}" cy="${y(d[3])}" r="${d[1]==='InfoNCE'?7:5.5}" fill="${C[d[1]]}" stroke="var(--bg)" stroke-width="2"><title>${esc(d[0])}: gap ${d[2]}, R@10 ${d[3]}</title></circle>`).join('');
+ s.innerHTML=g;};
+const ro=new ResizeObserver(draw);ro.observe(s);
+}</script>
+</body></html>

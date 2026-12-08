@@ -1,0 +1,13 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 80306.59it/s]
+[swd0.03_s0] epoch 0 (zero-shot) val_r1=30.6600 val_r10=69.0200 val_gap=0.8250 val_dsw=0.6950
+[swd0.03_s0] ep 1 nce=0.6856 align=0.7971 geo=0.0000 bgap=0.886 | val R@1=42.72 R@10=80.56 gap=0.9158 dSW=0.8793 * (18s)
+[swd0.03_s0] ep 2 nce=0.5475 align=0.8299 geo=0.0000 bgap=0.898 | val R@1=43.34 R@10=81.44 gap=0.8843 dSW=0.8040 * (18s)
+[swd0.03_s0] ep 3 nce=0.4964 align=0.7823 geo=0.0000 bgap=0.872 | val R@1=44.14 R@10=81.78 gap=0.8625 dSW=0.7680 * (18s)
+[swd0.03_s0] ep 4 nce=0.4624 align=0.7425 geo=0.0000 bgap=0.853 | val R@1=44.06 R@10=82.08 gap=0.8496 dSW=0.7469 * (18s)
+[swd0.03_s0] ep 5 nce=0.4426 align=0.7153 geo=0.0000 bgap=0.831 | val R@1=44.16 R@10=82.46 gap=0.8212 dSW=0.7021 * (18s)
+[swd0.03_s0] ep 6 nce=0.4179 align=0.6906 geo=0.0000 bgap=0.821 | val R@1=43.94 R@10=82.82 gap=0.8059 dSW=0.6782 * (18s)
+[swd0.03_s0] ep 7 nce=0.4006 align=0.6696 geo=0.0000 bgap=0.804 | val R@1=44.16 R@10=82.76 gap=0.7972 dSW=0.6640  (18s)
+[swd0.03_s0] ep 8 nce=0.3846 align=0.6499 geo=0.0000 bgap=0.796 | val R@1=44.24 R@10=83.04 gap=0.7878 dSW=0.6489 * (18s)
+[swd0.03_s0] ep 9 nce=0.3776 align=0.6383 geo=0.0000 bgap=0.790 | val R@1=44.22 R@10=83.00 gap=0.7840 dSW=0.6441  (18s)
+[swd0.03_s0] ep 10 nce=0.3790 align=0.6422 geo=0.0000 bgap=0.788 | val R@1=44.30 R@10=83.02 gap=0.7841 dSW=0.6441  (18s)

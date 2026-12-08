@@ -1,0 +1,42 @@
+[
+  {
+    "mode": "CLIPLoRA",
+    "kl_geo_teacher": false,
+    "ms_per_step": 65.80820220988244,
+    "steps_per_epoch": 156,
+    "compute_s_per_epoch": 10.266079544741661,
+    "peak_gpu_mem_gb": 6.881891328,
+    "trainable_params": 1966080,
+    "checkpoint_mb": 7.900303
+  },
+  {
+    "mode": "CLIPFull",
+    "kl_geo_teacher": false,
+    "ms_per_step": 86.95483994670212,
+    "steps_per_epoch": 156,
+    "compute_s_per_epoch": 13.564955031685532,
+    "peak_gpu_mem_gb": 10.296491008,
+    "trainable_params": 151277312,
+    "checkpoint_mb": 302.690507
+  },
+  {
+    "mode": "CLIPLoRA",
+    "kl_geo_teacher": true,
+    "ms_per_step": 98.93665767740458,
+    "steps_per_epoch": 156,
+    "compute_s_per_epoch": 15.434118597675115,
+    "peak_gpu_mem_gb": 6.883071488,
+    "trainable_params": 1966080,
+    "checkpoint_mb": 7.900303
+  },
+  {
+    "mode": "CLIPFull",
+    "kl_geo_teacher": true,
+    "ms_per_step": 111.10224351286888,
+    "steps_per_epoch": 156,
+    "compute_s_per_epoch": 17.331949988007544,
+    "peak_gpu_mem_gb": 10.91562752,
+    "trainable_params": 151277312,
+    "checkpoint_mb": 302.690507
+  }
+]
